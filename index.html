@@ -300,13 +300,13 @@ const S=[
  ['13:55','14:25','シェアボール男女混合 決勝','แชร์บอลทีมผสมชาย-หญิง รอบชิงชนะเลิศ','pm','','','','男女選手（両組）','นักกีฬาชาย-หญิง (ทั้งสองทีม)'],
  ['14:25','14:35','親善サッカー（経営陣 × AMG・MGR）','ฟุตบอลกระชับมิตร (ผู้บริหาร × AMG・MGR)','pm','rec','','','経営陣／AMG・MGR全員','ผู้บริหาร・AMG・MGR ทุกคน'],
  ['14:35','15:30','サッカー男子 決勝','ฟุตบอลชาย รอบชิงชนะเลิศ','pm','','前後半各25分＋AT 3分','ครึ่งละ 25 นาที + ทดเวลา 3 นาที','男子選手（両組）','นักกีฬาชาย (ทั้งสองทีม)'],
- ['15:30','15:45','表彰式：Goto社長','พิธีมอบรางวัล: ประธาน Goto','pm','','','','社長／全員','ประธาน・ทุกคน'],
- ['15:45','15:50','閉会式：Chaiwat GM 挨拶','พิธีปิด: GM Chaiwat กล่าวปิดงาน','pm','','','','GM Advisor','GM Advisor'],
- ['16:00','17:00','会場片付け・学校へ引き渡し','เก็บสถานที่・ส่งมอบคืนโรงเรียน','pm','','','','全員','ทุกคน']
+ ['15:30','15:45','表彰式：Goto社長','พิธีมอบรางวัล: ประธาน Goto','pm','','','','社長','ประธาน','t'],
+ ['15:45','15:50','閉会式：Chaiwat GM 挨拶','พิธีปิด: GM Chaiwat กล่าวปิดงาน','pm','','','','GM Advisor','GM Advisor','t'],
+ ['16:00','17:00','会場片付け・学校へ引き渡し','เก็บสถานที่・ส่งมอบคืนโรงเรียน','pm','','','','全員','ทุกคน','t']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const min=t=>{const[h,m]=t.split(':');return h*60+ +m};
-const row=(x,i)=>`<li id="s${i}" class="${x[5]||''}" data-now="NOW"><span class="time">${x[0]}<small>–${x[1]}</small></span><div><div class="t"><span class="ja">${esc(x[2])}</span><span class="th">${esc(x[3])}</span>${x[5]==='rec'?'<span class="tag"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมด้วย</span></span>':''}</div>${x[6]?`<div class="s"><span class="ja">${esc(x[6])}</span><span class="th">${esc(x[7])}</span></div>`:''}<div class="r"><span class="ja">参加対象者：${esc(x[8])}</span><span class="th">นักกีฬา: ${esc(x[9])}</span></div></div></li>`;
+const row=(x,i)=>`<li id="s${i}" class="${x[5]||''}" data-now="NOW"><span class="time">${x[0]}<small>–${x[1]}</small></span><div><div class="t"><span class="ja">${esc(x[2])}</span><span class="th">${esc(x[3])}</span>${x[5]==='rec'?'<span class="tag"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมด้วย</span></span>':''}</div>${x[6]?`<div class="s"><span class="ja">${esc(x[6])}</span><span class="th">${esc(x[7])}</span></div>`:''}<div class="r"><span class="ja">${x[10]==='t'?'担当':'参加対象者'}：${esc(x[8])}</span><span class="th">${x[10]==='t'?'ผู้รับผิดชอบ':'นักกีฬา'}: ${esc(x[9])}</span></div></div></li>`;
 document.getElementById('am').innerHTML=S.map((x,i)=>x[4]==='am'?row(x,i):'').join('');
 document.getElementById('pm').innerHTML=S.map((x,i)=>x[4]==='pm'?row(x,i):'').join('');
 
