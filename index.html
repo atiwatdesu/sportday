@@ -135,7 +135,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
    <a class="tile" href="#food" style="--tc:var(--c-food)"><svg><use href="#i-food"/></svg><b><span class="ja">食事・飲み物</span><span class="th">อาหาร・เครื่องดื่ม</span></b><span class="d"><span class="ja">朝食 9:00・昼食 11:30</span><span class="th">เช้า 9:00・กลางวัน 11:30</span></span></a>
    <a class="tile" href="#teams" style="--tc:var(--c-team)"><svg><use href="#i-team"/></svg><b><span class="ja">チーム・テント</span><span class="th">ทีม・เต็นท์</span></b><span class="d"><span class="ja">ピンク・ブルー・マネジメント</span><span class="th">ชมพู・ฟ้า・ผู้บริหาร</span></span></a>
    <a class="tile" href="#rules" style="--tc:var(--c-rule)"><svg><use href="#i-rule"/></svg><b><span class="ja">当日のお願い</span><span class="th">ข้อปฏิบัติ</span></b><span class="d"><span class="ja">ごみ・喫煙・車の通行</span><span class="th">ขยะ・สูบบุหรี่・การขับรถ</span></span></a>
-   <a class="tile" href="#map" style="--tc:var(--c-map)"><svg><use href="#i-map"/></svg><b><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></b><span class="d"><span class="ja">テント・トイレ・駐車場</span><span class="th">เต็นท์・ห้องน้ำ・ที่จอดรถ</span></span></a>
+   <a class="tile" href="#map" style="--tc:var(--c-map)"><svg><use href="#i-map"/></svg><b><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></b><span class="d"><span class="ja">校内案内図</span><span class="th">แผนผังโรงเรียน</span></span></a>
   </div>
  </div>
  <div style="height:36px"></div>
@@ -242,7 +242,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
   <ul class="rules">
    <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="var(--blue)"/><path d="M22 11v11l7 5" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div><b><span class="ja">7:00〜16:00は会場内で</span><span class="th">อยู่ในบริเวณงานตลอดวัน</span></b><span class="d"><span class="ja">7:00〜16:00の間は、会場内でお過ごしください。</span><span class="th">ระหว่างเวลา 7:00–16:00 กรุณาอยู่ภายในบริเวณงาน</span></span></div></li>
    <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#14935e"/><path d="M14 16h16M18 16v-3h8v3M16 16l1.5 16h9L28 16" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><div><b><span class="ja">ごみは決められた場所へ</span><span class="th">ทิ้งขยะในจุดที่กำหนด</span></b><span class="d"><span class="ja">ごみ袋は各チームにお配りします。</span><span class="th">มีถุงขยะแจกให้ทุกทีม</span></span></div></li>
-   <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="var(--pink)"/><rect x="10" y="23" width="20" height="5" fill="#fff"/><rect x="31" y="23" width="3" height="5" fill="#fff"/><path d="M32 20c0-3 2-3 2-6" stroke="#fff" stroke-width="2" fill="none"/></svg><div><b><span class="ja">たばこは喫煙所（2か所）で</span><span class="th">สูบบุหรี่ในจุดสูบบุหรี่ (2 จุด)</span></b><span class="d"><a href="#map"><span class="ja">マップで場所を見る</span><span class="th">ดูตำแหน่งในแผนผัง</span></a></span></div></li>
+   <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="var(--pink)"/><rect x="10" y="23" width="20" height="5" fill="#fff"/><rect x="31" y="23" width="3" height="5" fill="#fff"/><path d="M32 20c0-3 2-3 2-6" stroke="#fff" stroke-width="2" fill="none"/></svg><div><b><span class="ja">たばこは喫煙所（2か所）で</span><span class="th">สูบบุหรี่ในจุดสูบบุหรี่ (2 จุด)</span></b><span class="d"><span class="ja">喫煙所の場所は当日の案内に従ってください。</span><span class="th">ตำแหน่งจุดสูบบุหรี่ ดูตามป้ายในวันงาน</span></span></div></li>
    <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="var(--navy)"/><path d="M12 22h18m-6-7 7 7-7 7" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b><span class="ja">車は一方通行</span><span class="th">รถเดินทางเดียว</span></b><span class="d"><span class="ja">車でお越しの方へ：会場内は一方通行です。</span><span class="th">สำหรับผู้ที่ขับรถมา: ภายในงานเป็นทางเดินรถทางเดียว</span></span></div></li>
   </ul>
   <figure class="sign">
@@ -254,45 +254,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 
 <style>
 .maphint{margin:0 0 14px;display:flex;gap:10px;align-items:center;background:light-dark(#e6f2fd,#0f2a4a);border-radius:12px;padding:12px 14px;font-weight:700}
-.mapbox{background:light-dark(#eef1f6,#0f1a3c);border-radius:18px;padding:10px;border:1px solid var(--line)}
-#mapsvg{display:block;width:100%;height:auto;font-family:inherit}
-#mapsvg .z{stroke:light-dark(#fff,#0f1a3c);stroke-width:3;transition:opacity .2s}
-#mapsvg .lane{fill:light-dark(#d3d9e6,#25305a)}
-#mapsvg .chev{fill:light-dark(#7d8aa8,#8f9cc4)}
-#mapsvg .road{fill:#14275a}
-#mapsvg .lbl{font-weight:900;fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:central}
-#mapsvg .lbl.dk{fill:#14275a}
-#mapsvg .pin circle{fill:#fff;stroke:#14275a;stroke-width:2.5}
-#mapsvg .pin text{font-weight:900;font-size:16px;fill:#14275a;text-anchor:middle;dominant-baseline:central}
-#mapsvg .pin{cursor:pointer}
-#mapsvg.sel .z:not(.hl){opacity:.28}
-#mapsvg .z.hl{stroke:var(--pink);stroke-width:5}
-#mapsvg.sel .pin:not(.hl){opacity:.35}
-#mapsvg .pin.hl circle{fill:var(--pink);stroke:#fff}#mapsvg .pin.hl text{fill:#fff}
-#mapsvg .big{display:none}
-@media(min-width:701px){#mapsvg .big{display:inline}}
-.mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
-.keys{display:grid;gap:14px}
-@media(min-width:801px){.mapbox{position:sticky;top:84px}}
+.mapimg{display:block;width:100%;max-width:900px;margin:0 auto;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--soft);cursor:zoom-in;position:relative}
+.mapimg img{display:block;width:100%;height:auto}
+.mapimg .zb{position:absolute;right:10px;bottom:10px;background:rgba(20,39,90,.88);color:#fff;font:700 14px/1 inherit;border-radius:99px;padding:10px 14px}
+.zoom{position:fixed;inset:0;z-index:50;background:#080e24;display:none;flex-direction:column}
+.zoom.on{display:flex}
+.zoom .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;color:#fff;font-weight:700}
+.zoom .bar button{font:inherit;font-weight:700;min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;padding:0 14px}
+.zoom .pane{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.zoom .pane img{display:block;width:var(--zw,200%);max-width:none;height:auto}
 .foot{padding:24px 16px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:800px){.mapgrid{grid-template-columns:1fr}.keys{margin-top:2px}}
-.keys h3{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:900}
-.keys ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.keys button{width:100%;display:flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:15px;text-align:start;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:6px 10px;cursor:pointer}
-.keys button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
-.keys .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;background:var(--kc);flex:none}
-.keys .n.dk{color:#14275a}
-@media(max-width:800px){.keys ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:380px){.keys ul{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-map" style="--vc:var(--c-map)">
- <div class="vh"><div class="wrap"><svg><use href="#i-map"/></svg><div><h2><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></h2><p><span class="ja">番号をタップすると場所が光ります</span><span class="th">แตะหมายเลขหรือชื่อเพื่อไฮไลต์ตำแหน่ง</span></p></div></div></div>
+ <div class="vh"><div class="wrap"><svg><use href="#i-map"/></svg><div><h2><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></h2><p><span class="ja">シーマハーポー学校 案内図</span><span class="th">แผนผังโรงเรียนศรีมหาโพธิ</span></p></div></div></div>
  <div class="vb"><div class="wrap">
-  <p class="maphint">→ <span class="ja">会場内は一方通行です。車は矢印に沿ってお進みください。</span><span class="th">ภายในงานเดินรถทางเดียว กรุณาขับตามลูกศร</span></p>
-  <div class="mapgrid"><div class="mapbox"><svg id="mapsvg" viewBox="0 0 600 540" role="img" aria-label="Venue map"></svg></div>
-  <div class="keys" id="keys"></div></div>
+  <p class="maphint">→ <span class="ja">会場内は一方通行です。車は案内に沿ってお進みください。</span><span class="th">ภายในงานเดินรถทางเดียว กรุณาขับตามป้ายบอกทาง</span></p>
+  <button type="button" class="mapimg" id="mapopen" aria-label="Zoom map"><img src="schoolmap.webp" alt="シーマハーポー学校 案内図" width="668" height="535"><span class="zb"><span class="ja">タップで拡大</span><span class="th">แตะเพื่อขยาย</span></span></button>
  </div></div>
 </section>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Map">
+ <div class="bar"><span><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></span><span><button type="button" id="zout" aria-label="Zoom out">−</button> <button type="button" id="zin" aria-label="Zoom in">+</button> <button type="button" id="zclose"><span class="ja">閉じる</span><span class="th">ปิด</span></button></span></div>
+ <div class="pane" id="zpane"><img src="schoolmap.webp" alt="" width="668" height="535"></div>
+</div>
 </main>
 <footer class="foot"><span class="ja">スポーツデー 2026・12月12日（土）・シーマハーポー学校</span><span class="th">Sports Day 2026・เสาร์ที่ 12 ธ.ค.・โรงเรียนศรีมหาโพธิ</span></footer>
 
@@ -362,53 +345,15 @@ function tick(){
  live.innerHTML=`<span class="dot"></span><span>${T('いま','ตอนนี้')}</span><strong>${esc(T(S[cur][1],S[cur][2]))}</strong>${nx?`<span>· ${T('次','ถัดไป')} <b class="time">${nx[0]}</b> ${esc(T(nx[1],nx[2]))}</span>`:''}<a href="#schedule" style="margin-left:auto;color:var(--pink)">${T('スケジュール →','ดูกำหนดการ →')}</a>`;
 }
 
-/* venue map */
-const M=[
- [1,'tent','ピンクテント','เต็นท์ทีมชมพู','#e5197d',0,[[170,96,67,34],[247,96,67,34]]],
- [2,'tent','マネジメントテント','เต็นท์ผู้บริหาร','#14275a',0,[[324,96,67,34]]],
- [3,'tent','ブルーテント','เต็นท์ทีมฟ้า','#1683d8',0,[[401,96,67,34],[478,96,67,34]]],
- [4,'tent','本部テント','เต็นท์กองอำนวยการ','#5b6c9c',0,[[190,300,90,36]]],
- [5,'tent','実行委員テント','เต็นท์คณะกรรมการ','#5b6c9c',0,[[290,300,96,36]]],
- [6,'tent','グラウンド','สนาม','#4caf6a',0,[[170,140,375,150]],1],
- [7,'tent','屋根付きコート（バレーボール）','โดม (วอลเลย์บอล)','#e2a15c',0,[[10,262,100,88]]],
- [8,'tent','フットサルコート','สนามฟุตซอล','#6cc08b',0,[[455,300,90,40]]],
- [9,'fac','トイレ','ห้องน้ำ','#0e9aa7',0,[[10,150,48,40],[10,440,48,60]]],
- [10,'fac','喫煙所','จุดสูบบุหรี่','#e04f3c',0,[[10,198,48,40],[484,488,54,34]]],
- [11,'fac','食堂','โรงอาหาร','#f07a12',0,[[66,400,174,130]],1],
- [12,'fac','テーブル席','โต๊ะนั่ง','#f3b27a',1,[[250,476,120,54]]],
- [13,'fac','校舎','อาคารเรียน','#9aa6c4',1,[[66,120,44,132],[250,436,295,32]]],
- [14,'park','駐車場','ที่จอดรถ','#ffd84a',1,[[380,476,165,54]]],
- [15,'park','マネジメント用駐車場（16台）','ที่จอดรถผู้บริหาร (16 คัน)','#ffd84a',1,[[250,400,295,28]]],
- [16,'park','予備駐車場（学校の塀の外側）','ลานจอดสำรอง (นอกกำแพง)','#ffe995',1,[[160,46,385,28]]],
- [17,'park','バイク置き場','ที่จอดรถจักรยานยนต์','#7d8aa8',0,[[10,84,48,52]]]
-];
-const G=[['tent','テント・競技','เต็นท์・สนามแข่ง'],['fac','施設','สิ่งอำนวยความสะดวก'],['park','駐車場','ที่จอดรถ']];
-const tri=(x,y,d)=>{const r={u:[0,-1],d:[0,1],l:[-1,0]}[d],k=7;return `<polygon class="chev" points="${x+r[0]*k},${y+r[1]*k} ${x-r[1]*k-r[0]*k},${y+r[0]*k-r[1]*k} ${x+r[1]*k-r[0]*k},${y-r[0]*k-r[1]*k}"/>`};
-let svg='';
-svg+=`<rect class="lane" x="118" y="36" width="30" height="354" rx="4"/><rect class="lane" x="118" y="360" width="472" height="30" rx="4"/><rect class="lane" x="556" y="36" width="34" height="504" rx="4"/><rect class="lane" x="58" y="98" width="70" height="22"/>`;
-for(let y=330;y>60;y-=54)svg+=tri(133,y,'u');
-for(let y=80;y<530;y+=56)svg+=tri(573,y,'d');
-for(let x=530;x>150;x-=60)svg+=tri(x,375,'l');
-svg+=tri(88,109,'l');
-svg+=`<rect class="road" x="0" y="0" width="600" height="36"/><text class="lbl" x="350" y="18" font-size="15">${'<tspan class="ja">3079号線</tspan><tspan class="th">ถนน 3079</tspan>'}</text>`;
-svg+=`<rect x="98" y="5" width="70" height="26" rx="5" fill="#fff"/><text class="lbl dk" x="133" y="18" font-size="15"><tspan class="ja">出口</tspan><tspan class="th">ทางออก</tspan></text>`;
-svg+=`<rect x="530" y="5" width="66" height="26" rx="5" fill="#ffd84a"/><text class="lbl dk" x="563" y="18" font-size="15"><tspan class="ja">入口</tspan><tspan class="th">ทางเข้า</tspan></text>`;
-let pins='';
-M.forEach(m=>m[6].forEach(([x,y,w,h],j)=>{
- svg+=`<rect class="z" data-k="${m[0]}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${m[4]}"/>`;
- let cx=x+w/2,cy=y+h/2;
- if(m[7]){svg+=`<text class="lbl" x="${cx}" y="${cy+8}" font-size="${w>300?30:22}"><tspan class="ja">${esc(m[2])}</tspan><tspan class="th">${esc(m[3])}</tspan></text>`;cx=x+22;cy=y+22}
- pins+=`<g class="pin" data-k="${m[0]}" tabindex="0" role="button"><circle cx="${cx}" cy="${cy}" r="14"/><text x="${cx}" y="${cy+1}">${m[0]}</text></g>`;
-}));
-const ms=document.getElementById('mapsvg');ms.innerHTML=svg+pins;
-document.getElementById('keys').innerHTML=G.map(g=>`<div><h3><span class="ja">${g[1]}</span><span class="th">${g[2]}</span></h3><ul>${M.filter(m=>m[1]===g[0]).map(m=>`<li><button type="button" data-k="${m[0]}" aria-pressed="false" style="--kc:${m[4]}"><span class="n${m[5]?' dk':''}">${m[0]}</span><span><span class="ja">${esc(m[2])}</span><span class="th">${esc(m[3])}</span></span></button></li>`).join('')}</ul></div>`).join('');
-let selK=0;
-function pick(k){selK=selK===k?0:k;ms.classList.toggle('sel',!!selK);
- ms.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hl',+e.dataset.k===selK));
- document.querySelectorAll('#keys button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===selK))}
-ms.addEventListener('click',e=>{const t=e.target.closest('[data-k]');pick(t?+t.dataset.k:selK)});
-ms.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+t.dataset.k)}});
-document.getElementById('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.k);ms.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+/* map zoom */
+const zm=document.getElementById('zoom'),zp=document.getElementById('zpane');let zw=200;
+const setZ=v=>{zw=Math.min(400,Math.max(100,v));zp.style.setProperty('--zw',zw+'%')};
+document.getElementById('mapopen').addEventListener('click',()=>{zm.classList.add('on');setZ(200);requestAnimationFrame(()=>{zp.scrollLeft=(zp.scrollWidth-zp.clientWidth)/2;zp.scrollTop=0});document.getElementById('zclose').focus()});
+document.getElementById('zclose').addEventListener('click',()=>zm.classList.remove('on'));
+document.getElementById('zin').addEventListener('click',()=>setZ(zw+50));
+document.getElementById('zout').addEventListener('click',()=>setZ(zw-50));
+addEventListener('keydown',e=>{if(e.key==='Escape')zm.classList.remove('on')});
+addEventListener('hashchange',()=>zm.classList.remove('on'));
 let saved='ja';try{saved=localStorage.getItem('sd-lang')||'ja'}catch(e){}
 route();setLang(saved==='th'?'th':'ja');
 const timer=setInterval(tick,30000);
