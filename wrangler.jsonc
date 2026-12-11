@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers static site (assets only, no server code)
-  "name": "sportday",
+  "name": "myg-sportday",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
