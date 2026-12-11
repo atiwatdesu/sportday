@@ -306,7 +306,7 @@ const S=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const min=t=>{const[h,m]=t.split(':');return h*60+ +m};
-const row=(x,i)=>`<li id="s${i}" class="${x[5]||''}" data-now="NOW"><span class="time">${x[0]}<small>–${x[1]}</small></span><div><div class="t"><span class="ja">${esc(x[2])}</span><span class="th">${esc(x[3])}</span>${x[5]==='rec'?'<span class="tag"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมด้วย</span></span>':''}</div>${x[6]?`<div class="s"><span class="ja">${esc(x[6])}</span><span class="th">${esc(x[7])}</span></div>`:''}<div class="r"><span class="ja">担当：${esc(x[8])}</span><span class="th">ผู้รับผิดชอบ: ${esc(x[9])}</span></div></div></li>`;
+const row=(x,i)=>`<li id="s${i}" class="${x[5]||''}" data-now="NOW"><span class="time">${x[0]}<small>–${x[1]}</small></span><div><div class="t"><span class="ja">${esc(x[2])}</span><span class="th">${esc(x[3])}</span>${x[5]==='rec'?'<span class="tag"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมด้วย</span></span>':''}</div>${x[6]?`<div class="s"><span class="ja">${esc(x[6])}</span><span class="th">${esc(x[7])}</span></div>`:''}<div class="r"><span class="ja">参加対象者：${esc(x[8])}</span><span class="th">นักกีฬา: ${esc(x[9])}</span></div></div></li>`;
 document.getElementById('am').innerHTML=S.map((x,i)=>x[4]==='am'?row(x,i):'').join('');
 document.getElementById('pm').innerHTML=S.map((x,i)=>x[4]==='pm'?row(x,i):'').join('');
 
