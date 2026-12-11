@@ -129,7 +129,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
   <div class="live" id="live" aria-live="polite"></div>
   <div class="facts">
    <div class="card fact"><span class="ic"><svg width="24" height="24"><use href="#i-sch"/></svg></span><div><div class="k"><span class="ja">集合</span><span class="th">เวลารวมตัว</span></div><div class="v time">7:00<small><span class="ja">終了予定</span><span class="th">คาดว่าเลิก</span> 16:00</small></div></div></div>
-   <div class="card fact"><span class="ic"><svg width="24" height="24"><use href="#i-map"/></svg></span><div><div class="k"><span class="ja">会場</span><span class="th">สถานที่</span></div><div class="v"><span class="ja">シーマハーポー学校</span><span class="th">โรงเรียนศรีมหาโพธิ</span><small><span class="ja">โรงเรียนศรีมหาโพธิ・</span><span class="ja">3079号線沿い・会社から約7.1km</span><span class="th">ถนน 3079・ห่างบริษัทประมาณ 7.1 กม.</span></small></div></div></div>
+   <div class="card fact"><span class="ic"><svg width="24" height="24"><use href="#i-map"/></svg></span><div><div class="k"><span class="ja">会場</span><span class="th">สถานที่</span></div><div class="v"><span class="ja">シーマハーポー学校</span><span class="th">โรงเรียนศรีมหาโพธิ</span><small><span class="ja">โรงเรียนศรีมหาโพธิ・</span><span class="ja">3079号線沿い・会社から約7.1km</span><span class="th">ถนน 3079・ห่างบริษัทประมาณ 7.1 กม.</span></small></div><a class="gmap sm" href="https://www.google.com/maps/search/?api=1&amp;query=13.9513126,101.5109897" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span class="ja">Google マップで開く</span><span class="th">เปิดใน Google Maps</span></a></div></div>
   </div>
   <div class="tiles">
    <a class="tile" href="#schedule" style="--tc:var(--c-sch)"><svg><use href="#i-sch"/></svg><b><span class="ja">スケジュール</span><span class="th">กำหนดการ</span></b><span class="d"><span class="ja">全18項目・7:00〜17:00</span><span class="th">18 รายการ・7:00–17:00</span></span></a>
@@ -256,6 +256,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 </section>
 
 <style>
+.gmap{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;margin:0 0 14px;border-radius:99px;background:#1a73e8;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(26,115,232,.3)}
+.gmap:hover{background:#1765cc}.gmap.sm{min-height:40px;padding:0 14px;margin:8px 0 0;font-size:14px}
 .maphint{margin:0 0 14px;display:flex;gap:10px;align-items:center;background:light-dark(#e6f2fd,#0f2a4a);border-radius:12px;padding:12px 14px;font-weight:700}
 .mapimg{display:block;width:100%;max-width:900px;margin:0 auto;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--soft);cursor:zoom-in;position:relative}
 .mapimg img{display:block;width:100%;height:auto}
@@ -272,6 +274,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
  <div class="vh"><div class="wrap"><svg><use href="#i-map"/></svg><div><h2><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></h2><p><span class="ja">シーマハーポー学校 案内図</span><span class="th">แผนผังโรงเรียนศรีมหาโพธิ</span></p></div></div></div>
  <div class="vb"><div class="wrap">
   <p class="maphint">→ <span class="ja">会場内は一方通行です。車は案内に沿ってお進みください。</span><span class="th">ภายในงานเดินรถทางเดียว กรุณาขับตามป้ายบอกทาง</span></p>
+  <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=13.9513126,101.5109897" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span class="ja">Google マップで開く</span><span class="th">เปิดใน Google Maps</span></a>
   <button type="button" class="mapimg" id="mapopen" aria-label="Zoom map"><img src="schoolmap-ja.svg?v=ddb4dde6" class="smap" alt="シーマハーポー学校 案内図" width="1336" height="1070"><span class="zb"><span class="ja">タップで拡大</span><span class="th">แตะเพื่อขยาย</span></span></button>
  </div></div>
 </section>
