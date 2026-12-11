@@ -24,6 +24,43 @@ html[lang=th] body{font-family:"Noto Sans Thai","Noto Sans JP",system-ui,sans-se
 button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* motion */
+@keyframes rise{from{opacity:0;translate:0 18px}}
+@keyframes popin{from{opacity:0;scale:.6;translate:0 40px}}
+@keyframes bob{50%{translate:0 -9px}}
+@keyframes drift{to{background-position:140px 70px}}
+@keyframes glow{50%{box-shadow:0 0 0 2px var(--pink),0 0 22px 2px rgba(229,25,125,.45)}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+.hero::before{animation:drift 18s linear infinite}
+.hero h1{animation:rise .6s .05s cubic-bezier(.2,.8,.2,1) both}
+.hero .theme{animation:rise .6s .15s cubic-bezier(.2,.8,.2,1) both}
+.hero .date{animation:rise .7s .25s cubic-bezier(.2,1.3,.4,1) both}
+.shirts img{animation:popin .8s cubic-bezier(.2,1.4,.4,1) both,bob 4.2s ease-in-out infinite}
+.shirts img:nth-child(1){animation-delay:.25s,1.1s}
+.shirts img:nth-child(2){animation-delay:.35s,1.6s}
+.shirts img:nth-child(3){animation-delay:.1s,1.3s}
+.shirts img:nth-child(4){animation-delay:.18s,1.9s}
+.live{animation:rise .6s .4s both}
+.view.on .ani{animation:rise .5s calc(var(--i,0)*55ms) cubic-bezier(.2,.8,.2,1) both}
+.vh h2,.vh p{animation:rise .45s both}.vh p{animation-delay:.08s}
+.vh svg{animation:popin .5s cubic-bezier(.2,1.4,.4,1) both}
+.sched li.now{animation:glow 1.8s ease-in-out infinite}
+.tabs a{transition:background .25s,color .25s,transform .15s}.tabs a:active{transform:scale(.94)}
+.tabs a[aria-current=page] svg{animation:popin .4s cubic-bezier(.2,1.4,.4,1)}
+.tile{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(10,20,60,.2)}.tile:active{transform:scale(.97)}
+.tile::after{content:"";position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-120%) skewX(-20deg)}
+.tile:hover::after{animation:shine .7s ease}
+.meal,.team,.rules li{transition:transform .2s,box-shadow .2s}
+.meal:hover,.team:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(10,20,60,.12)}
+.meal .mp{transition:scale .4s}.meal:hover .mp{scale:1.05}.meal{overflow:hidden}
+.mapimg img{transition:scale .5s}.mapimg:hover img{scale:1.03}
+.gmap{transition:transform .15s,background .2s}.gmap:hover{transform:translateY(-2px)}
+.chips button{transition:background .2s,color .2s,transform .15s}.chips button:active{transform:scale(.94)}
+.zoom.on{animation:rise .25s both}
+@media (prefers-reduced-motion:reduce){.shirts img,.hero::before,.sched li.now{animation:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -316,16 +353,20 @@ document.getElementById('pm').innerHTML=S.map((x,i)=>x[4]==='pm'?row(x,i):'').jo
 const chips=document.querySelectorAll('#chips button');
 function filt(f){chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
  document.getElementById('g-am').hidden=f==='pm';document.getElementById('g-pm').hidden=f==='am';
- S.forEach((x,i)=>{document.getElementById('s'+i).hidden=f==='rec'&&x[5]!=='rec'})}
+ S.forEach((x,i)=>{document.getElementById('s'+i).hidden=f==='rec'&&x[5]!=='rec'});anim('schedule')}
 chips.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.f)));
 
 /* views */
+function anim(v){const root=document.getElementById('v-'+v);if(!root)return;
+ const els=root.querySelectorAll('.tile,.fact,.chips button,.sched li,.meal,.team,.rules li,.sign,.gmap,.mapimg');
+ let k=0;els.forEach(e=>{e.classList.remove('ani');if(e.hidden)return;e.style.setProperty('--i',Math.min(k++,14))});
+ void root.offsetWidth;els.forEach(e=>e.classList.add('ani'))}
 const VIEWS=['home','schedule','food','teams','rules','map'];
 const tabs=document.querySelectorAll('.tabs a');
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
  VIEWS.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
  tabs.forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- window.scrollTo(0,0)}
+ window.scrollTo(0,0);anim(v)}
 addEventListener('hashchange',route);
 
 /* language */
