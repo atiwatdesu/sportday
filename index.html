@@ -184,21 +184,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 <style>
 .meals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .meal{border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.meal .mp{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff}
 .meal .tm{background:var(--c-food);color:#fff;font-size:26px;font-weight:900;padding:12px 16px;line-height:1.2}
 .meal .bd{padding:14px 16px}.meal b{display:block;font-size:18px}.meal span.d{color:var(--mut)}
 .callout{margin-top:16px;display:flex;gap:12px;align-items:center;background:light-dark(#fff1e3,#3a240f);border-radius:14px;padding:14px 16px;font-weight:700}
 .callout svg{width:28px;height:28px;color:var(--c-food);flex:none}
 @media(max-width:800px){.meals{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.meals{grid-template-columns:1fr}.meal{flex-direction:row}.meal .tm{width:6.2em;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center}}
+@media(max-width:420px){.meals{grid-template-columns:1fr}.meal .mp{aspect-ratio:16/9}}
 </style>
 <section class="view" id="v-food" style="--vc:var(--c-food)">
  <div class="vh"><div class="wrap"><svg><use href="#i-food"/></svg><div><h2><span class="ja">食事・飲み物</span><span class="th">อาหาร・เครื่องดื่ม</span></h2><p><span class="ja">各チームのテントでお配りします</span><span class="th">แจกที่เต็นท์ของแต่ละทีม</span></p></div></div></div>
  <div class="vb"><div class="wrap">
   <ul class="meals">
-   <li class="meal"><div class="tm time">9:00</div><div class="bd"><b><span class="ja">朝食</span><span class="th">อาหารเช้า</span></b><span class="d"><span class="ja">豚の唐揚げともち米</span><span class="th">หมูทอดกับข้าวเหนียว</span></span></div></li>
-   <li class="meal"><div class="tm time">10:30</div><div class="bd"><b><span class="ja">アイス</span><span class="th">ไอศกรีม</span></b><span class="d"><span class="ja">ココナッツアイス</span><span class="th">ไอศกรีมกะทิ</span></span></div></li>
-   <li class="meal"><div class="tm time">11:30</div><div class="bd"><b><span class="ja">昼食</span><span class="th">อาหารกลางวัน</span></b><span class="d"><span class="ja">お弁当</span><span class="th">ข้าวกล่อง</span></span></div></li>
-   <li class="meal"><div class="tm"><span class="ja">午前中</span><span class="th">ช่วงเช้า</span></div><div class="bd"><b><span class="ja">飲み物</span><span class="th">เครื่องดื่ม</span></b><span class="d"><span class="ja">水・炭酸飲料</span><span class="th">น้ำเปล่า・น้ำอัดลม</span></span></div></li>
+   <li class="meal"><img class="mp" src="food-breakfast.webp" alt="" width="600" height="450" loading="lazy"><div class="tm time">9:00</div><div class="bd"><b><span class="ja">朝食</span><span class="th">อาหารเช้า</span></b><span class="d"><span class="ja">豚の唐揚げともち米</span><span class="th">หมูทอดกับข้าวเหนียว</span></span></div></li>
+   <li class="meal"><img class="mp" src="food-ice.webp" alt="" width="600" height="450" loading="lazy"><div class="tm time">10:30</div><div class="bd"><b><span class="ja">アイス</span><span class="th">ไอศกรีม</span></b><span class="d"><span class="ja">ココナッツアイス</span><span class="th">ไอศกรีมกะทิ</span></span></div></li>
+   <li class="meal"><img class="mp" src="food-lunch.webp" alt="" width="600" height="450" loading="lazy"><div class="tm time">11:30</div><div class="bd"><b><span class="ja">昼食</span><span class="th">อาหารกลางวัน</span></b><span class="d"><span class="ja">お弁当</span><span class="th">ข้าวกล่อง</span></span></div></li>
+   <li class="meal"><img class="mp" src="food-drinks.webp" alt="" width="600" height="450" loading="lazy"><div class="tm"><span class="ja">午前中</span><span class="th">ช่วงเช้า</span></div><div class="bd"><b><span class="ja">飲み物</span><span class="th">เครื่องดื่ม</span></b><span class="d"><span class="ja">水・炭酸飲料</span><span class="th">น้ำเปล่า・น้ำอัดลม</span></span></div></li>
   </ul>
   <div class="callout"><svg><use href="#i-food"/></svg><div><span class="ja">朝食・アイス・昼食は各チームのテントで配布。飲み物の配布は1回限りです。</span><span class="th">อาหารเช้า ไอศกรีม และอาหารกลางวัน แจกที่เต็นท์ของแต่ละทีม・เครื่องดื่มแจกครั้งเดียวเท่านั้น</span></div></div>
  </div></div>
