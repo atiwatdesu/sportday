@@ -92,10 +92,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 .date{font-size:clamp(72px,13vw,136px);line-height:.9;font-weight:900;font-style:italic;letter-spacing:-.04em;margin:16px 0 0;text-shadow:0 5px 0 rgba(20,39,90,.3)}
 .date small{font-size:.28em;font-style:normal;letter-spacing:0;margin-left:.2em}
 .shirts{position:relative;height:clamp(240px,30vw,360px)}
-.shirts img{position:absolute;width:50%;height:auto;filter:drop-shadow(0 16px 18px rgba(10,20,60,.35))}
-.shirts img:nth-child(1){left:0;top:14%;transform:rotate(-7deg)}
-.shirts img:nth-child(2){left:25%;top:0;z-index:2}
-.shirts img:nth-child(3){right:0;top:16%;transform:rotate(7deg)}
+.shirts img{position:absolute;width:40%;height:auto;filter:drop-shadow(0 16px 18px rgba(10,20,60,.35))}
+.shirts img:nth-child(1){left:0;top:20%;transform:rotate(-9deg)}
+.shirts img:nth-child(2){right:0;top:20%;transform:rotate(9deg)}
+.shirts img:nth-child(3){left:18%;top:0;z-index:2}
+.shirts img:nth-child(4){left:42%;top:5%;z-index:3}
 .live{position:relative;margin-top:-18px;z-index:3;background:var(--bg);border:2px solid var(--pink);border-radius:16px;padding:14px 18px;display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-weight:700;box-shadow:0 10px 30px rgba(10,20,60,.15)}
 .live .dot{width:12px;height:12px;border-radius:50%;background:var(--pink);flex:none;box-shadow:0 0 0 0 var(--pink);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
@@ -112,7 +113,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 .tile b{font-size:18px;font-weight:900;line-height:1.2}
 .tile span.d{font-size:13px;opacity:.92;line-height:1.4}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .tile:first-child{grid-column:1/-1}}
-@media(max-width:700px){.hgrid{grid-template-columns:1fr}.shirts{order:-1;height:72vw;max-height:380px}.shirts img{width:48%}.hero{background:linear-gradient(160deg,var(--pink) 0 52%,var(--blue) 52%)}.facts{grid-template-columns:1fr}}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}.shirts{order:-1;height:66vw;max-height:380px}.shirts img{width:40%}.hero{background:linear-gradient(160deg,var(--pink) 0 52%,var(--blue) 52%)}.facts{grid-template-columns:1fr}}
 </style>
 <main>
 <section class="view" id="v-home">
@@ -122,7 +123,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
    <p class="theme"><b><span class="ja">テーマ</span><span class="th">ธีม</span></b><span class="ja">環境・健康・安全を大切に</span><span class="th">ใส่ใจสิ่งแวดล้อม・สุขภาพ・ความปลอดภัย</span></p>
    <div class="date">12/12<small><span class="ja">（土）</span><span class="th">(ส.)</span></small></div>
   </div>
-  <div class="shirts" aria-hidden="true"><img src="mgmt.webp" alt="" width="286" height="386"><img src="pink.webp" alt="" width="296" height="373"><img src="blue.webp" alt="" width="306" height="385"></div>
+  <div class="shirts" aria-hidden="true"><img src="shirt-orange.webp" alt="" width="248" height="343"><img src="shirt-blue.webp" alt="" width="263" height="338"><img src="shirt-purple.webp" alt="" width="268" height="351"><img src="shirt-pink.webp" alt="" width="251" height="328"></div>
  </div></div>
  <div class="wrap">
   <div class="live" id="live" aria-live="polite"></div>
