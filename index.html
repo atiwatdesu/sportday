@@ -269,12 +269,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
  <div class="vh"><div class="wrap"><svg><use href="#i-map"/></svg><div><h2><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></h2><p><span class="ja">シーマハーポー学校 案内図</span><span class="th">แผนผังโรงเรียนศรีมหาโพธิ</span></p></div></div></div>
  <div class="vb"><div class="wrap">
   <p class="maphint">→ <span class="ja">会場内は一方通行です。車は案内に沿ってお進みください。</span><span class="th">ภายในงานเดินรถทางเดียว กรุณาขับตามป้ายบอกทาง</span></p>
-  <button type="button" class="mapimg" id="mapopen" aria-label="Zoom map"><img src="schoolmap.webp" alt="シーマハーポー学校 案内図" width="668" height="535"><span class="zb"><span class="ja">タップで拡大</span><span class="th">แตะเพื่อขยาย</span></span></button>
+  <button type="button" class="mapimg" id="mapopen" aria-label="Zoom map"><img src="schoolmap.webp" alt="シーマハーポー学校 案内図" width="1336" height="1070"><span class="zb"><span class="ja">タップで拡大</span><span class="th">แตะเพื่อขยาย</span></span></button>
  </div></div>
 </section>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Map">
  <div class="bar"><span><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></span><span><button type="button" id="zout" aria-label="Zoom out">−</button> <button type="button" id="zin" aria-label="Zoom in">+</button> <button type="button" id="zclose"><span class="ja">閉じる</span><span class="th">ปิด</span></button></span></div>
- <div class="pane" id="zpane"><img src="schoolmap.webp" alt="" width="668" height="535"></div>
+ <div class="pane" id="zpane"><img src="schoolmap.webp" alt="" width="1336" height="1070"></div>
 </div>
 </main>
 <footer class="foot"><span class="ja">スポーツデー 2026・12月12日（土）・シーマハーポー学校</span><span class="th">Sports Day 2026・เสาร์ที่ 12 ธ.ค.・โรงเรียนศรีมหาโพธิ</span></footer>
@@ -348,7 +348,7 @@ function tick(){
 /* map zoom */
 const zm=document.getElementById('zoom'),zp=document.getElementById('zpane');let zw=200;
 const setZ=v=>{zw=Math.min(400,Math.max(100,v));zp.style.setProperty('--zw',zw+'%')};
-document.getElementById('mapopen').addEventListener('click',()=>{zm.classList.add('on');setZ(200);requestAnimationFrame(()=>{zp.scrollLeft=(zp.scrollWidth-zp.clientWidth)/2;zp.scrollTop=0});document.getElementById('zclose').focus()});
+document.getElementById('mapopen').addEventListener('click',()=>{zm.classList.add('on');setZ(160);requestAnimationFrame(()=>{zp.scrollLeft=(zp.scrollWidth-zp.clientWidth)/2;zp.scrollTop=0});document.getElementById('zclose').focus()});
 document.getElementById('zclose').addEventListener('click',()=>zm.classList.remove('on'));
 document.getElementById('zin').addEventListener('click',()=>setZ(zw+50));
 document.getElementById('zout').addEventListener('click',()=>setZ(zw-50));
