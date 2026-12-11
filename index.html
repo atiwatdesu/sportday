@@ -131,7 +131,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
    <div class="card fact"><span class="ic"><svg width="24" height="24"><use href="#i-map"/></svg></span><div><div class="k"><span class="ja">会場</span><span class="th">สถานที่</span></div><div class="v"><span class="ja">シーマハーポー学校</span><span class="th">โรงเรียนศรีมหาโพธิ</span><small><span class="ja">โรงเรียนศรีมหาโพธิ・</span><span class="ja">3079号線沿い・会社から約7.1km</span><span class="th">ถนน 3079・ห่างบริษัทประมาณ 7.1 กม.</span></small></div></div></div>
   </div>
   <div class="tiles">
-   <a class="tile" href="#schedule" style="--tc:var(--c-sch)"><svg><use href="#i-sch"/></svg><b><span class="ja">スケジュール</span><span class="th">กำหนดการ</span></b><span class="d"><span class="ja">全16項目・7:00〜16:00</span><span class="th">16 รายการ・7:00–16:00</span></span></a>
+   <a class="tile" href="#schedule" style="--tc:var(--c-sch)"><svg><use href="#i-sch"/></svg><b><span class="ja">スケジュール</span><span class="th">กำหนดการ</span></b><span class="d"><span class="ja">全18項目・7:00〜17:00</span><span class="th">18 รายการ・7:00–17:00</span></span></a>
    <a class="tile" href="#food" style="--tc:var(--c-food)"><svg><use href="#i-food"/></svg><b><span class="ja">食事・飲み物</span><span class="th">อาหาร・เครื่องดื่ม</span></b><span class="d"><span class="ja">朝食 9:00・昼食 11:30</span><span class="th">เช้า 9:00・กลางวัน 11:30</span></span></a>
    <a class="tile" href="#teams" style="--tc:var(--c-team)"><svg><use href="#i-team"/></svg><b><span class="ja">チーム・テント</span><span class="th">ทีม・เต็นท์</span></b><span class="d"><span class="ja">ピンク・ブルー・マネジメント</span><span class="th">ชมพู・ฟ้า・ผู้บริหาร</span></span></a>
    <a class="tile" href="#rules" style="--tc:var(--c-rule)"><svg><use href="#i-rule"/></svg><b><span class="ja">当日のお願い</span><span class="th">ข้อปฏิบัติ</span></b><span class="d"><span class="ja">ごみ・喫煙・車の通行</span><span class="th">ขยะ・สูบบุหรี่・การขับรถ</span></span></a>
@@ -153,6 +153,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 .sched .time{font-size:20px;font-weight:900;text-align:right;line-height:1.35}
 .sched .t{font-weight:700;font-size:17px;line-height:1.4;padding-right:3.5em}
 .sched .s{font-size:14px;color:var(--mut);margin-top:2px}
+.sched .time small{display:block;font-size:12px;font-weight:700;color:var(--mut)}
+.sched .r{font-size:13px;color:var(--mut);margin-top:4px}
 .sched li.rec{background:var(--yelbg);border-left-color:#e0b800}
 .sched li.lunch{background:var(--soft);border-left-color:var(--c-food)}
 .sched .tag{display:inline-block;font-size:12px;font-weight:900;background:var(--navy);color:#fff;border-radius:3px;padding:0 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
@@ -163,7 +165,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 @media(max-width:800px){.sched-wrap{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-schedule" style="--vc:var(--c-sch)">
- <div class="vh"><div class="wrap"><svg><use href="#i-sch"/></svg><div><h2><span class="ja">スケジュール</span><span class="th">กำหนดการ</span></h2><p><span class="ja">12月12日（土）7:00〜16:00</span><span class="th">เสาร์ที่ 12 ธ.ค. 7:00–16:00</span></p></div></div></div>
+ <div class="vh"><div class="wrap"><svg><use href="#i-sch"/></svg><div><h2><span class="ja">スケジュール</span><span class="th">กำหนดการ</span></h2><p><span class="ja">12月12日（土）7:00〜17:00（片付け含む）</span><span class="th">เสาร์ที่ 12 ธ.ค. 7:00–17:00 (รวมเก็บสถานที่)</span></p></div></div></div>
  <div class="vb"><div class="wrap">
   <div class="chips" id="chips">
    <button type="button" data-f="all" aria-pressed="true"><span class="ja">すべて</span><span class="th">ทั้งหมด</span></button>
@@ -282,34 +284,36 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 <script>
 {
 const S=[
- ['7:00','集合・入場行進の準備','รวมตัว・เตรียมขบวนพาเหรด','am'],
- ['7:20','入場行進','เดินขบวนพาเหรดเข้าสนาม','am'],
- ['7:45','開会式（Goto社長あいさつ）','พิธีเปิด (กล่าวโดยประธาน Goto)','am'],
- ['7:55','全員でエアロビクス','เต้นแอโรบิกพร้อมกันทุกคน','am'],
- ['8:10','各チームの応援席へ移動','ย้ายไปที่นั่งกองเชียร์ของแต่ละทีม','am'],
- ['8:30','応援合戦・パフォーマンス','ประชันกองเชียร์・การแสดง','am'],
- ['8:50','バレーボール 女子決勝','วอลเลย์บอลหญิง รอบชิงชนะเลิศ','am'],
- ['9:25','バレーボール 男子決勝','วอลเลย์บอลชาย รอบชิงชนะเลิศ','am'],
- ['10:10','レクリエーション競技 ①','กีฬาสันทนาการ ①','am','rec','袋跳びリレー／腰振りゴルフ／フラフープくぐり','วิ่งกระสอบผลัด / ส่ายสะโพกตีกอล์ฟ / ลอดห่วงฮูลาฮูป'],
- ['11:15','9脚レース・パイプはさみリレー','วิ่ง 9 ขา・วิ่งผลัดหนีบท่อ','am'],
- ['11:45','昼休み（13:30まで）','พักกลางวัน (ถึง 13:30)','pm','lunch'],
- ['13:30','レクリエーション競技 ②','กีฬาสันทนาการ ②','pm','rec','着替えリレー／粉送りリレー／ボール運びリレー','วิ่งผลัดเปลี่ยนเสื้อ / ส่งแป้งผลัด / วิ่งผลัดลำเลียงลูกบอล'],
- ['14:15','チェアボール 男女混合決勝','แชร์บอล ทีมผสมชาย-หญิง รอบชิงชนะเลิศ','pm'],
- ['14:45','サッカー 男子決勝','ฟุตบอลชาย รอบชิงชนะเลิศ','pm'],
- ['15:40','表彰式','พิธีมอบรางวัล','pm'],
- ['15:55','閉会式（Chaiwat GMあいさつ）','พิธีปิด (กล่าวโดย GM Chaiwat)','pm','','16:00 終了','16:00 จบงาน']
+ ['7:00','7:20','全員集合・各色パレード整列','รวมตัวทุกคน・จัดแถวพาเหรดแต่ละสี','am','','','','全員','ทุกคน'],
+ ['7:20','7:45','マーチングバンド先導で各色パレード入場','เดินพาเหรดเข้าสนาม โดยมีวงโยธวาทิตนำ','am','','','','各色の社員','พนักงานแต่ละสี'],
+ ['7:45','7:55','開会式：Goto社長 挨拶','พิธีเปิด: ประธาน Goto กล่าวเปิดงาน','am','','','','社長','ประธาน'],
+ ['7:55','8:05','全員でエアロビクス体操（運営委員リード）','เต้นแอโรบิกพร้อมกันทุกคน (คณะกรรมการนำ)','am','','','','委員長／全員','ประธานกรรมการ・ทุกคน'],
+ ['8:05','8:25','パレードで各色の応援席へ移動','เดินขบวนไปที่นั่งกองเชียร์ของแต่ละสี','am','','','','全員','ทุกคน'],
+ ['8:25','8:45','応援パフォーマンス対決（各色10分以内）','ประชันการแสดงกองเชียร์ (สีละไม่เกิน 10 นาที)','am','','','','ブルー・ピンク組','ทีมฟ้า・ทีมชมพู'],
+ ['8:45','9:20','バレーボール女子 決勝','วอลเลย์บอลหญิง รอบชิงชนะเลิศ','am','','','','女子選手（両組）','นักกีฬาหญิง (ทั้งสองทีม)'],
+ ['9:20','10:05','バレーボール男子 決勝','วอลเลย์บอลชาย รอบชิงชนะเลิศ','am','','','','男子選手（両組）','นักกีฬาชาย (ทั้งสองทีม)'],
+ ['10:05','11:10','伝統スポーツ ①','กีฬาพื้นบ้าน ①','am','rec','各20分：袋跳び／腰振りゴルフ／フラフープくぐり','เกมละ 20 นาที: กระโดดกระสอบ / ส่ายสะโพกตีกอล์ฟ / ลอดห่วงฮูลาฮูป','経営陣／全色','ผู้บริหาร・ทุกสี'],
+ ['11:10','11:40','9本足競走・筒挟みリレー（各15分）','วิ่ง 9 ขา・วิ่งผลัดหนีบกระบอก (เกมละ 15 นาที)','am','rec','','','経営陣／全色','ผู้บริหาร・ทุกสี'],
+ ['11:40','13:10','昼休憩（弁当／屋台）','พักกลางวัน (ข้าวกล่อง / ซุ้มอาหาร)','pm','lunch','','','関係者全員','ทุกคน'],
+ ['13:10','13:55','伝統スポーツ ②','กีฬาพื้นบ้าน ②','pm','rec','各15分：着替えリレー／愛の粉渡し／子育てリレー','เกมละ 15 นาที: วิ่งผลัดเปลี่ยนเสื้อ / ส่งแป้งด้วยใจ / วิ่งผลัดเลี้ยงลูก','経営陣／全色','ผู้บริหาร・ทุกสี'],
+ ['13:55','14:25','シェアボール男女混合 決勝','แชร์บอลทีมผสมชาย-หญิง รอบชิงชนะเลิศ','pm','','','','男女選手（両組）','นักกีฬาชาย-หญิง (ทั้งสองทีม)'],
+ ['14:25','14:35','親善サッカー（経営陣 × AMG・MGR）','ฟุตบอลกระชับมิตร (ผู้บริหาร × AMG・MGR)','pm','rec','','','経営陣／AMG・MGR全員','ผู้บริหาร・AMG・MGR ทุกคน'],
+ ['14:35','15:30','サッカー男子 決勝','ฟุตบอลชาย รอบชิงชนะเลิศ','pm','','前後半各25分＋AT 3分','ครึ่งละ 25 นาที + ทดเวลา 3 นาที','男子選手（両組）','นักกีฬาชาย (ทั้งสองทีม)'],
+ ['15:30','15:45','表彰式：Goto社長','พิธีมอบรางวัล: ประธาน Goto','pm','','','','社長／全員','ประธาน・ทุกคน'],
+ ['15:45','15:50','閉会式：Chaiwat GM 挨拶','พิธีปิด: GM Chaiwat กล่าวปิดงาน','pm','','','','GM Advisor','GM Advisor'],
+ ['16:00','17:00','会場片付け・学校へ引き渡し','เก็บสถานที่・ส่งมอบคืนโรงเรียน','pm','','','','全員','ทุกคน']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const min=t=>{const[h,m]=t.split(':');return h*60+ +m};
-const row=(x,i)=>`<li id="s${i}" class="${x[4]||''}" data-now="NOW"><span class="time">${x[0]}</span><div><div class="t"><span class="ja">${esc(x[1])}</span><span class="th">${esc(x[2])}</span>${x[4]==='rec'?'<span class="tag"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมด้วย</span></span>':''}</div>${x[5]?`<div class="s"><span class="ja">${esc(x[5])}</span><span class="th">${esc(x[6])}</span></div>`:''}</div></li>`;
-document.getElementById('am').innerHTML=S.map((x,i)=>x[3]==='am'?row(x,i):'').join('');
-document.getElementById('pm').innerHTML=S.map((x,i)=>x[3]==='pm'?row(x,i):'').join('');
+const row=(x,i)=>`<li id="s${i}" class="${x[5]||''}" data-now="NOW"><span class="time">${x[0]}<small>–${x[1]}</small></span><div><div class="t"><span class="ja">${esc(x[2])}</span><span class="th">${esc(x[3])}</span>${x[5]==='rec'?'<span class="tag"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมด้วย</span></span>':''}</div>${x[6]?`<div class="s"><span class="ja">${esc(x[6])}</span><span class="th">${esc(x[7])}</span></div>`:''}<div class="r"><span class="ja">担当：${esc(x[8])}</span><span class="th">ผู้รับผิดชอบ: ${esc(x[9])}</span></div></div></li>`;
+document.getElementById('am').innerHTML=S.map((x,i)=>x[4]==='am'?row(x,i):'').join('');
+document.getElementById('pm').innerHTML=S.map((x,i)=>x[4]==='pm'?row(x,i):'').join('');
 
 /* schedule filter */
 const chips=document.querySelectorAll('#chips button');
 function filt(f){chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
  document.getElementById('g-am').hidden=f==='pm';document.getElementById('g-pm').hidden=f==='am';
- S.forEach((x,i)=>{document.getElementById('s'+i).hidden=f==='rec'&&x[4]!=='rec'})}
+ S.forEach((x,i)=>{document.getElementById('s'+i).hidden=f==='rec'&&x[5]!=='rec'})}
 chips.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.f)));
 
 /* views */
@@ -336,13 +340,13 @@ function tick(){
  if(day<'2026-12-12'){
   const ms=Date.UTC(2026,11,12,0,0)-Date.now(),h=Math.max(0,Math.floor(ms/36e5)),m=Math.max(0,Math.floor(ms%36e5/6e4));
   live.innerHTML=`<span class="dot"></span><span>${T('集合 7:00 まで あと','เหลือเวลาอีก')}</span><strong class="time">${h}${T('時間','ชม.')} ${m}${T('分','นาที')}</strong><span>${T('','ก่อนรวมตัว 7:00 น.')}</span>`;return}
- if(day>'2026-12-12'||now>=960){live.innerHTML=`<strong>${T('ご参加ありがとうございました！','ขอบคุณทุกคนที่ร่วมงาน!')}</strong>`;S.forEach((x,i)=>document.getElementById('s'+i).classList.add('done'));return}
- let cur=-1;S.forEach((x,i)=>{if(min(x[0])<=now)cur=i});
+ if(day>'2026-12-12'||now>=1020){live.innerHTML=`<strong>${T('ご参加ありがとうございました！','ขอบคุณทุกคนที่ร่วมงาน!')}</strong>`;S.forEach((x,i)=>document.getElementById('s'+i).classList.add('done'));return}
+ let cur=-1;S.forEach((x,i)=>{if(min(x[0])<=now)cur=i});if(cur>=0&&now>=min(S[cur][1])){S.forEach((x,i)=>{if(i<=cur)document.getElementById('s'+i).classList.add('done')});const n2=S[cur+1];live.innerHTML=`<span class="dot"></span><span>${T('次','ถัดไป')}</span><strong class="time">${n2[0]}</strong><span>${esc(T(n2[2],n2[3]))}</span>`;return}
  S.forEach((x,i)=>{if(i<cur)document.getElementById('s'+i).classList.add('done')});
  const nx=S[cur+1];
- if(cur<0){live.innerHTML=`<span class="dot"></span><span>${T('まもなく','เร็ว ๆ นี้')}</span><strong class="time">7:00</strong><span>${esc(T(S[0][1],S[0][2]))}</span>`;return}
+ if(cur<0){live.innerHTML=`<span class="dot"></span><span>${T('まもなく','เร็ว ๆ นี้')}</span><strong class="time">7:00</strong><span>${esc(T(S[0][2],S[0][3]))}</span>`;return}
  document.getElementById('s'+cur).classList.add('now');
- live.innerHTML=`<span class="dot"></span><span>${T('いま','ตอนนี้')}</span><strong>${esc(T(S[cur][1],S[cur][2]))}</strong>${nx?`<span>· ${T('次','ถัดไป')} <b class="time">${nx[0]}</b> ${esc(T(nx[1],nx[2]))}</span>`:''}<a href="#schedule" style="margin-left:auto;color:var(--pink)">${T('スケジュール →','ดูกำหนดการ →')}</a>`;
+ live.innerHTML=`<span class="dot"></span><span>${T('いま','ตอนนี้')}</span><strong>${esc(T(S[cur][2],S[cur][3]))}</strong><span class="time">${S[cur][0]}–${S[cur][1]}</span>${nx?`<span>· ${T('次','ถัดไป')} <b class="time">${nx[0]}</b> ${esc(T(nx[2],nx[3]))}</span>`:''}<a href="#schedule" style="margin-left:auto;color:var(--pink)">${T('スケジュール →','ดูกำหนดการ →')}</a>`;
 }
 
 /* map zoom */
