@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スポーツデー 2026</title>
+<meta name="claude:search" content="A tabbed event website for a company sports day, in Japanese with a Thai language switch. Separate colour-coded tabs for home, schedule, meals, teams, rules and venue map, with a live now-and-next banner and schedule filters. Pink and blue team colours with jersey photos, like an event app or programme.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+Thai:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful company event app, every category its own clearly separated place
+   IDEA: the printed programme becomes a pocket app — tabs like coloured index dividers
+   PICTURE: home = the three jerseys on a pink/blue field with a giant 12/12; each tab opens with its colour band and icon
+   COLOUR and TYPE: navy text, pink/blue teams; category colours navy, orange, pink, green, blue; Noto Sans JP/Thai 900
+   LAYOUT: compact header, tab bar (top on desktop, bottom on phones), one category per view */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1430);--ink:light-dark(#14275a,#e8edff);--mut:light-dark(#4a5a85,#a9b4d8);--line:light-dark(#d5dcef,#24315c);--soft:light-dark(#f2f5fc,#121e44);--pink:#e5197d;--blue:#1683d8;--navy:#14275a;--yel:#ffd84a;--yelbg:light-dark(#fff1a8,#3a3310);--c-sch:#14275a;--c-food:#f07a12;--c-team:#e5197d;--c-rule:#14935e;--c-map:#1683d8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Noto Sans JP","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+html[lang=ja] .th,html[lang=th] .ja{display:none!important}
+html[lang=th] body{font-family:"Noto Sans Thai","Noto Sans JP",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.time{font-variant-numeric:tabular-nums;white-space:nowrap}.scroll{overflow-x:auto}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+ <symbol id="i-sch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z" fill="currentColor"/><path d="M8 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-team" viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.6-2 2.5-4 2.5S8.5 4.6 8 3z" fill="currentColor"/></symbol>
+ <symbol id="i-rule" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" fill="currentColor"/><path d="M9 3v15M15 6v15" stroke="var(--bg)" stroke-width="1.6"/></symbol>
+</svg>
+
+<style>
+.hd{background:var(--navy);color:#fff}
+.hd .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding-block:8px}
+.logo{background:#fff;border-radius:8px;padding:6px 10px;display:inline-flex}.logo img{height:20px;width:auto;display:block}
+.hd .ttl{font-weight:900;font-size:17px;margin-right:auto;white-space:nowrap}
+.lang{display:inline-flex;background:rgba(255,255,255,.15);border-radius:99px;padding:3px}
+.lang button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:99px;min-height:38px;padding:0 14px;background:none;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-block:6px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-height:56px;border-radius:12px;text-decoration:none;color:var(--mut);font-weight:700;font-size:14px;text-align:center;line-height:1.2}
+.tabs svg{width:22px;height:22px}
+.tabs a:hover{background:var(--soft)}
+.tabs a[aria-current=page]{background:var(--tc);color:#fff}
+@media(max-width:700px){
+ .hd .ttl{display:none}
+ .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(10,20,60,.08)}
+ .tabs .wrap{padding:4px 4px;gap:2px}.tabs a{font-size:11px;padding:6px 2px;min-height:54px;border-radius:10px}
+ body{padding-bottom:76px}
+}
+</style>
+<header class="hd"><div class="wrap">
+ <span class="logo"><img src="logo.webp" alt="motherson / YUTAKA" width="225" height="26"></span>
+ <span class="ttl"><span class="ja">スポーツデー 12/12</span><span class="th">Sports Day 12/12</span></span>
+ <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ja" aria-pressed="true">日本語</button><button type="button" data-l="th" aria-pressed="false">ไทย</button></div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+ <a href="#home" style="--tc:var(--pink)"><svg><use href="#i-home"/></svg><span class="ja">ホーム</span><span class="th">หน้าแรก</span></a>
+ <a href="#schedule" style="--tc:var(--c-sch)"><svg><use href="#i-sch"/></svg><span class="ja">日程</span><span class="th">กำหนดการ</span></a>
+ <a href="#food" style="--tc:var(--c-food)"><svg><use href="#i-food"/></svg><span class="ja">食事</span><span class="th">อาหาร</span></a>
+ <a href="#teams" style="--tc:var(--c-team)"><svg><use href="#i-team"/></svg><span class="ja">チーム</span><span class="th">ทีม</span></a>
+ <a href="#rules" style="--tc:var(--c-rule)"><svg><use href="#i-rule"/></svg><span class="ja">お願い</span><span class="th">ข้อปฏิบัติ</span></a>
+ <a href="#map" style="--tc:var(--c-map)"><svg><use href="#i-map"/></svg><span class="ja">マップ</span><span class="th">แผนผัง</span></a>
+</div></nav>
+
+<style>
+.view{display:none;animation:in .25s ease both}.view.on{display:block}
+@keyframes in{from{opacity:0;translate:0 8px}}
+.vh{background:var(--vc);color:#fff;padding:22px 0 20px}
+.vh .wrap{display:flex;align-items:center;gap:14px}
+.vh svg{width:44px;height:44px;flex:none;background:rgba(255,255,255,.18);border-radius:12px;padding:8px}
+.vh h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15;font-weight:900}
+.vh p{margin:2px 0 0;font-size:14px;opacity:.9}
+.vb{padding:22px 0 40px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+</style>
+
+<style>
+.hero{position:relative;color:#fff;background:linear-gradient(118deg,var(--pink) 0 47%,var(--navy) 47% 49%,var(--blue) 49%);overflow:hidden;padding:28px 0 30px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.28) 2px,transparent 2.5px) 0 0/14px 14px;-webkit-mask:linear-gradient(200deg,#000,transparent 60%);mask:linear-gradient(200deg,#000,transparent 60%)}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.05;font-weight:900;margin:0;text-shadow:0 3px 0 rgba(20,39,90,.35)}
+.theme{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:700;margin:10px 0 0}
+.theme b{background:var(--navy);padding:1px 10px;font-size:13px;border-radius:3px}
+.date{font-size:clamp(72px,13vw,136px);line-height:.9;font-weight:900;font-style:italic;letter-spacing:-.04em;margin:16px 0 0;text-shadow:0 5px 0 rgba(20,39,90,.3)}
+.date small{font-size:.28em;font-style:normal;letter-spacing:0;margin-left:.2em}
+.shirts{position:relative;height:clamp(240px,30vw,360px)}
+.shirts img{position:absolute;width:50%;height:auto;filter:drop-shadow(0 16px 18px rgba(10,20,60,.35))}
+.shirts img:nth-child(1){left:0;top:14%;transform:rotate(-7deg)}
+.shirts img:nth-child(2){left:25%;top:0;z-index:2}
+.shirts img:nth-child(3){right:0;top:16%;transform:rotate(7deg)}
+.live{position:relative;margin-top:-18px;z-index:3;background:var(--bg);border:2px solid var(--pink);border-radius:16px;padding:14px 18px;display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-weight:700;box-shadow:0 10px 30px rgba(10,20,60,.15)}
+.live .dot{width:12px;height:12px;border-radius:50%;background:var(--pink);flex:none;box-shadow:0 0 0 0 var(--pink);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.live strong{font-size:20px;font-weight:900}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.fact{display:flex;gap:12px;align-items:center}
+.fact .k{font-size:13px;color:var(--mut)}.fact .v{font-size:clamp(20px,3vw,24px);font-weight:900;line-height:1.2}
+.fact .v small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.fact .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--navy);font-weight:900}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--tc);color:#fff;text-decoration:none;min-height:132px;box-shadow:0 6px 16px rgba(10,20,60,.12);transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile svg{width:30px;height:30px}
+.tile b{font-size:18px;font-weight:900;line-height:1.2}
+.tile span.d{font-size:13px;opacity:.92;line-height:1.4}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .tile:first-child{grid-column:1/-1}}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}.shirts{order:-1;height:72vw;max-height:380px}.shirts img{width:48%}.hero{background:linear-gradient(160deg,var(--pink) 0 52%,var(--blue) 52%)}.facts{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="view" id="v-home">
+ <div class="hero"><div class="wrap hgrid">
+  <div>
+   <h1><span class="ja">スポーツデー</span><span class="th">กีฬาสี Sports Day</span></h1>
+   <p class="theme"><b><span class="ja">テーマ</span><span class="th">ธีม</span></b><span class="ja">環境・健康・安全を大切に</span><span class="th">ใส่ใจสิ่งแวดล้อม・สุขภาพ・ความปลอดภัย</span></p>
+   <div class="date">12/12<small><span class="ja">（土）</span><span class="th">(ส.)</span></small></div>
+  </div>
+  <div class="shirts" aria-hidden="true"><img src="mgmt.webp" alt="" width="286" height="386"><img src="pink.webp" alt="" width="296" height="373"><img src="blue.webp" alt="" width="306" height="385"></div>
+ </div></div>
+ <div class="wrap">
+  <div class="live" id="live" aria-live="polite"></div>
+  <div class="facts">
+   <div class="card fact"><span class="ic"><svg width="24" height="24"><use href="#i-sch"/></svg></span><div><div class="k"><span class="ja">集合</span><span class="th">เวลารวมตัว</span></div><div class="v time">7:00<small><span class="ja">終了予定</span><span class="th">คาดว่าเลิก</span> 16:00</small></div></div></div>
+   <div class="card fact"><span class="ic"><svg width="24" height="24"><use href="#i-map"/></svg></span><div><div class="k"><span class="ja">会場</span><span class="th">สถานที่</span></div><div class="v"><span class="ja">シーマハーポー学校</span><span class="th">โรงเรียนศรีมหาโพธิ</span><small><span class="ja">โรงเรียนศรีมหาโพธิ・</span><span class="ja">3079号線沿い・会社から約7.1km</span><span class="th">ถนน 3079・ห่างบริษัทประมาณ 7.1 กม.</span></small></div></div></div>
+  </div>
+  <div class="tiles">
+   <a class="tile" href="#schedule" style="--tc:var(--c-sch)"><svg><use href="#i-sch"/></svg><b><span class="ja">スケジュール</span><span class="th">กำหนดการ</span></b><span class="d"><span class="ja">全16項目・7:00〜16:00</span><span class="th">16 รายการ・7:00–16:00</span></span></a>
+   <a class="tile" href="#food" style="--tc:var(--c-food)"><svg><use href="#i-food"/></svg><b><span class="ja">食事・飲み物</span><span class="th">อาหาร・เครื่องดื่ม</span></b><span class="d"><span class="ja">朝食 9:00・昼食 11:30</span><span class="th">เช้า 9:00・กลางวัน 11:30</span></span></a>
+   <a class="tile" href="#teams" style="--tc:var(--c-team)"><svg><use href="#i-team"/></svg><b><span class="ja">チーム・テント</span><span class="th">ทีม・เต็นท์</span></b><span class="d"><span class="ja">ピンク・ブルー・マネジメント</span><span class="th">ชมพู・ฟ้า・ผู้บริหาร</span></span></a>
+   <a class="tile" href="#rules" style="--tc:var(--c-rule)"><svg><use href="#i-rule"/></svg><b><span class="ja">当日のお願い</span><span class="th">ข้อปฏิบัติ</span></b><span class="d"><span class="ja">ごみ・喫煙・車の通行</span><span class="th">ขยะ・สูบบุหรี่・การขับรถ</span></span></a>
+   <a class="tile" href="#map" style="--tc:var(--c-map)"><svg><use href="#i-map"/></svg><b><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></b><span class="d"><span class="ja">テント・トイレ・駐車場</span><span class="th">เต็นท์・ห้องน้ำ・ที่จอดรถ</span></span></a>
+  </div>
+ </div>
+ <div style="height:36px"></div>
+</section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--c-sch);border-color:var(--c-sch);color:#fff}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:#e8edff;color:#14275a}
+.part{font-size:15px;font-weight:900;margin:18px 0 6px;display:flex;align-items:center;gap:10px;color:var(--mut)}
+.part::after{content:"";flex:1;height:1px;background:var(--line)}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sched li{display:grid;grid-template-columns:4.4em 1fr;gap:14px;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;position:relative;background:var(--bg)}
+.sched .time{font-size:20px;font-weight:900;text-align:right;line-height:1.35}
+.sched .t{font-weight:700;font-size:17px;line-height:1.4;padding-right:3.5em}
+.sched .s{font-size:14px;color:var(--mut);margin-top:2px}
+.sched li.rec{background:var(--yelbg);border-left-color:#e0b800}
+.sched li.lunch{background:var(--soft);border-left-color:var(--c-food)}
+.sched .tag{display:inline-block;font-size:12px;font-weight:900;background:var(--navy);color:#fff;border-radius:3px;padding:0 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.sched li.done{opacity:.45}
+.sched li.now{border-color:var(--pink);border-left-color:var(--pink);box-shadow:0 0 0 2px var(--pink);opacity:1}
+.sched li.now::after{content:attr(data-now);position:absolute;right:10px;top:12px;background:var(--pink);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:1px 10px}
+.sched-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+@media(max-width:800px){.sched-wrap{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-schedule" style="--vc:var(--c-sch)">
+ <div class="vh"><div class="wrap"><svg><use href="#i-sch"/></svg><div><h2><span class="ja">スケジュール</span><span class="th">กำหนดการ</span></h2><p><span class="ja">12月12日（土）7:00〜16:00</span><span class="th">เสาร์ที่ 12 ธ.ค. 7:00–16:00</span></p></div></div></div>
+ <div class="vb"><div class="wrap">
+  <div class="chips" id="chips">
+   <button type="button" data-f="all" aria-pressed="true"><span class="ja">すべて</span><span class="th">ทั้งหมด</span></button>
+   <button type="button" data-f="am" aria-pressed="false"><span class="ja">午前</span><span class="th">ช่วงเช้า</span></button>
+   <button type="button" data-f="pm" aria-pressed="false"><span class="ja">昼休み・午後</span><span class="th">พักเที่ยง・บ่าย</span></button>
+   <button type="button" data-f="rec" aria-pressed="false"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมแข่ง</span></button>
+  </div>
+  <div class="sched-wrap">
+   <div id="g-am"><div class="part"><span class="ja">午前</span><span class="th">ช่วงเช้า</span></div><ol class="sched" id="am"></ol></div>
+   <div id="g-pm"><div class="part"><span class="ja">昼休み・午後</span><span class="th">พักกลางวัน・ช่วงบ่าย</span></div><ol class="sched" id="pm"></ol></div>
+  </div>
+ </div></div>
+</section>
+
+<style>
+.meals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.meal{border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.meal .tm{background:var(--c-food);color:#fff;font-size:26px;font-weight:900;padding:12px 16px;line-height:1.2}
+.meal .bd{padding:14px 16px}.meal b{display:block;font-size:18px}.meal span.d{color:var(--mut)}
+.callout{margin-top:16px;display:flex;gap:12px;align-items:center;background:light-dark(#fff1e3,#3a240f);border-radius:14px;padding:14px 16px;font-weight:700}
+.callout svg{width:28px;height:28px;color:var(--c-food);flex:none}
+@media(max-width:800px){.meals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.meals{grid-template-columns:1fr}.meal{flex-direction:row}.meal .tm{width:6.2em;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center}}
+</style>
+<section class="view" id="v-food" style="--vc:var(--c-food)">
+ <div class="vh"><div class="wrap"><svg><use href="#i-food"/></svg><div><h2><span class="ja">食事・飲み物</span><span class="th">อาหาร・เครื่องดื่ม</span></h2><p><span class="ja">各チームのテントでお配りします</span><span class="th">แจกที่เต็นท์ของแต่ละทีม</span></p></div></div></div>
+ <div class="vb"><div class="wrap">
+  <ul class="meals">
+   <li class="meal"><div class="tm time">9:00</div><div class="bd"><b><span class="ja">朝食</span><span class="th">อาหารเช้า</span></b><span class="d"><span class="ja">豚の唐揚げともち米</span><span class="th">หมูทอดกับข้าวเหนียว</span></span></div></li>
+   <li class="meal"><div class="tm time">10:30</div><div class="bd"><b><span class="ja">アイス</span><span class="th">ไอศกรีม</span></b><span class="d"><span class="ja">ココナッツアイス</span><span class="th">ไอศกรีมกะทิ</span></span></div></li>
+   <li class="meal"><div class="tm time">11:30</div><div class="bd"><b><span class="ja">昼食</span><span class="th">อาหารกลางวัน</span></b><span class="d"><span class="ja">お弁当</span><span class="th">ข้าวกล่อง</span></span></div></li>
+   <li class="meal"><div class="tm"><span class="ja">午前中</span><span class="th">ช่วงเช้า</span></div><div class="bd"><b><span class="ja">飲み物</span><span class="th">เครื่องดื่ม</span></b><span class="d"><span class="ja">水・炭酸飲料</span><span class="th">น้ำเปล่า・น้ำอัดลม</span></span></div></li>
+  </ul>
+  <div class="callout"><svg><use href="#i-food"/></svg><div><span class="ja">朝食・アイス・昼食は各チームのテントで配布。飲み物の配布は1回限りです。</span><span class="th">อาหารเช้า ไอศกรีม และอาหารกลางวัน แจกที่เต็นท์ของแต่ละทีม・เครื่องดื่มแจกครั้งเดียวเท่านั้น</span></div></div>
+ </div></div>
+</section>
+
+<style>
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.team{border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.team .pic{background:var(--tc);display:flex;justify-content:center;padding:18px 0 0;height:190px;overflow:hidden}
+.team .pic img{width:150px;height:auto;filter:drop-shadow(0 10px 12px rgba(10,20,60,.3))}
+.team .bd{padding:14px 18px 18px}
+.team h3{margin:0;font-size:21px;font-weight:900;color:var(--tc)}
+:root[data-theme=dark] .team.mg h3{color:#8fb0ff}
+.team ul{list-style:none;margin:8px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.team li{background:var(--soft);border-radius:99px;padding:2px 12px;font-weight:700;font-size:15px}
+.team .tent{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.team .tent i{width:12px;height:12px;border-radius:3px;background:var(--tc);flex:none}
+@media(max-width:800px){.teams{grid-template-columns:1fr}.team{flex-direction:row}.team .pic{width:120px;height:auto;padding:12px 0;align-items:center;flex:none}.team .pic img{width:96px}}
+</style>
+<section class="view" id="v-teams" style="--vc:var(--c-team)">
+ <div class="vh"><div class="wrap"><svg><use href="#i-team"/></svg><div><h2><span class="ja">チーム分けとテント</span><span class="th">การแบ่งทีมและเต็นท์</span></h2><p><span class="ja">マネジメントテントは両チームの間</span><span class="th">เต็นท์ผู้บริหารอยู่ระหว่างสองทีม</span></p></div></div></div>
+ <div class="vb"><div class="wrap teams">
+  <article class="team" style="--tc:var(--pink)"><div class="pic"><img src="pink.webp" alt="" width="296" height="373"></div><div class="bd"><h3><span class="ja">ピンクチーム</span><span class="th">ทีมสีชมพู</span></h3><ul><li>Yada<span class="ja">さん</span></li><li>Iguchi<span class="ja">さん</span></li><li>Kumazaki<span class="ja">さん</span></li></ul><div class="tent"><i></i><span class="ja">ピンクチームのテント</span><span class="th">เต็นท์ทีมสีชมพู</span></div></div></article>
+  <article class="team" style="--tc:var(--blue)"><div class="pic"><img src="blue.webp" alt="" width="306" height="385"></div><div class="bd"><h3><span class="ja">ブルーチーム</span><span class="th">ทีมสีฟ้า</span></h3><ul><li>Fukuda<span class="ja">さん</span></li><li>Oshiro<span class="ja">さん</span></li></ul><div class="tent"><i></i><span class="ja">ブルーチームのテント</span><span class="th">เต็นท์ทีมสีฟ้า</span></div></div></article>
+  <article class="team mg" style="--tc:var(--navy)"><div class="pic"><img src="mgmt.webp" alt="" width="286" height="386"></div><div class="bd"><h3><span class="ja">マネジメント</span><span class="th">ทีมผู้บริหาร</span></h3><ul><li>Goto<span class="ja">社長</span><span class="th"> (President)</span></li><li>Matsumoto MD</li><li>Miura GM</li><li>Ito GM</li><li>Hakamata GM</li><li>Kawakita GM</li></ul><div class="tent"><i></i><span class="ja">マネジメント用テント（両チームの間）</span><span class="th">เต็นท์ผู้บริหาร (ระหว่างสองทีม)</span></div></div></article>
+ </div></div>
+</section>
+
+<style>
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:r}
+.rules li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.rules svg{width:44px;height:44px}
+.rules b{display:block;font-size:17px;line-height:1.4}
+.rules .d{color:var(--mut);font-size:15px}
+.sign{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.sign img{display:block;width:100%;height:auto}
+.sign figcaption{padding:12px 16px}.sign figcaption b{display:block;font-size:17px}.sign figcaption span{color:var(--mut);font-size:15px}
+@media(max-width:800px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-rules" style="--vc:var(--c-rule)">
+ <div class="vh"><div class="wrap"><svg><use href="#i-rule"/></svg><div><h2><span class="ja">当日のお願い</span><span class="th">ข้อปฏิบัติในวันงาน</span></h2><p><span class="ja">環境・健康・安全を大切に</span><span class="th">ใส่ใจสิ่งแวดล้อม・สุขภาพ・ความปลอดภัย</span></p></div></div></div>
+ <div class="vb"><div class="wrap rgrid">
+  <ul class="rules">
+   <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="var(--blue)"/><path d="M22 11v11l7 5" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div><b><span class="ja">7:00〜16:00は会場内で</span><span class="th">อยู่ในบริเวณงานตลอดวัน</span></b><span class="d"><span class="ja">7:00〜16:00の間は、会場内でお過ごしください。</span><span class="th">ระหว่างเวลา 7:00–16:00 กรุณาอยู่ภายในบริเวณงาน</span></span></div></li>
+   <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#14935e"/><path d="M14 16h16M18 16v-3h8v3M16 16l1.5 16h9L28 16" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><div><b><span class="ja">ごみは決められた場所へ</span><span class="th">ทิ้งขยะในจุดที่กำหนด</span></b><span class="d"><span class="ja">ごみ袋は各チームにお配りします。</span><span class="th">มีถุงขยะแจกให้ทุกทีม</span></span></div></li>
+   <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="var(--pink)"/><rect x="10" y="23" width="20" height="5" fill="#fff"/><rect x="31" y="23" width="3" height="5" fill="#fff"/><path d="M32 20c0-3 2-3 2-6" stroke="#fff" stroke-width="2" fill="none"/></svg><div><b><span class="ja">たばこは喫煙所（2か所）で</span><span class="th">สูบบุหรี่ในจุดสูบบุหรี่ (2 จุด)</span></b><span class="d"><a href="#map"><span class="ja">マップで場所を見る</span><span class="th">ดูตำแหน่งในแผนผัง</span></a></span></div></li>
+   <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="var(--navy)"/><path d="M12 22h18m-6-7 7 7-7 7" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b><span class="ja">車は一方通行</span><span class="th">รถเดินทางเดียว</span></b><span class="d"><span class="ja">車でお越しの方へ：会場内は一方通行です。</span><span class="th">สำหรับผู้ที่ขับรถมา: ภายในงานเป็นทางเดินรถทางเดียว</span></span></div></li>
+  </ul>
+  <figure class="sign">
+   <img src="sign.jpg" alt="โรงเรียนศรีมหาโพธิ sign" width="680" height="283" loading="lazy">
+   <figcaption><b><span class="ja">この看板が目印です</span><span class="th">สังเกตป้ายนี้</span></b><span><span class="ja">3079号線沿い・会社から約7.1km</span><span class="th">ติดถนนหมายเลข 3079・ห่างจากบริษัทประมาณ 7.1 กม.</span></span></figcaption>
+  </figure>
+ </div></div>
+</section>
+
+<style>
+.maphint{margin:0 0 14px;display:flex;gap:10px;align-items:center;background:light-dark(#e6f2fd,#0f2a4a);border-radius:12px;padding:12px 14px;font-weight:700}
+.map{min-width:620px;display:grid;grid-template-columns:repeat(13,minmax(0,1fr)) 1fr;grid-template-rows:44px repeat(11,minmax(46px,auto));gap:6px;background:var(--soft);border-radius:14px;padding:10px;font-size:13px;font-weight:700;line-height:1.25}
+.map>div{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:4px;padding:4px;border:1.5px solid var(--ink);background:var(--bg)}
+.map .road{grid-area:1/1/2/15;background:var(--navy);color:#fff;border:0;justify-content:space-between;padding:0 12px}
+.map .road i{font-style:normal;background:#fff;color:var(--navy);padding:2px 12px;border-radius:3px}
+.map .road i.in{background:var(--yel)}
+.map .lane{background:light-dark(#d9deeb,#2a3560);border:0;color:light-dark(#14275a,#fff);font-size:18px;flex-direction:column;gap:22px}
+.map .y{background:light-dark(#fff3b0,#4a4110);border-color:#e0b800}
+.map .yy{background:var(--yel);color:#14275a;border-color:#e0b800}
+.map .pk{background:var(--pink);color:#fff;border-color:var(--pink)}
+.map .bl{background:var(--blue);color:#fff;border-color:var(--blue)}
+.map .nv{background:var(--navy);color:#fff;border-color:var(--navy)}
+.map .gr{background:light-dark(#d4ecd2,#1d3d24);font-size:22px;border-color:light-dark(#7fb27a,#4d8a52)}
+.map .ct{background:light-dark(#f7e3cc,#4a3520);border-color:#c79a6a}
+.map .bd{background:light-dark(#eef1f8,#1a2550)}
+.map .sm{background:#fff;color:#14275a;border:2px solid var(--pink)}
+.map .yy b{background:#fff;color:#14275a;border:2px solid var(--pink);border-radius:3px;padding:1px 6px;margin-left:8px}
+.maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
+.maplegend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.foot{padding:24px 16px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<section class="view" id="v-map" style="--vc:var(--c-map)">
+ <div class="vh"><div class="wrap"><svg><use href="#i-map"/></svg><div><h2><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></h2><p><span class="ja">シーマハーポー学校</span><span class="th">โรงเรียนศรีมหาโพธิ</span></p></div></div></div>
+ <div class="vb"><div class="wrap">
+  <p class="maphint">→ <span class="ja">会場内は一方通行です。車は矢印に沿ってお進みください。</span><span class="th">ภายในงานเดินรถทางเดียว กรุณาขับตามลูกศร</span></p>
+  <div class="scroll">
+   <div class="map" role="img" aria-label="Venue map">
+    <div class="road"><i><span class="ja">出口</span><span class="th">ทางออก</span></i><span><span class="ja">3079号線</span><span class="th">ถนน 3079</span></span><i class="in"><span class="ja">入口</span><span class="th">ทางเข้า</span></i></div>
+    <div class="lane" style="grid-area:2/3/8/4">↑<br>↑<br>↑</div>
+    <div class="lane" style="grid-area:2/14/13/15">↓<br>↓<br>↓<br>↓<br>↓</div>
+    <div class="lane" style="grid-area:9/3/10/14;flex-direction:row;gap:12%">← ← ← ←</div>
+    <div class="lane" style="grid-area:3/2/4/3;flex-direction:row">←</div>
+    <div class="y" style="grid-area:2/4/3/13"><span class="ja">予備駐車場（学校の塀の外側）</span><span class="th">ลานจอดรถสำรอง (นอกกำแพงโรงเรียน)</span></div>
+    <div style="grid-area:3/1/4/2"><span class="ja">バイク置き場</span><span class="th">ที่จอด จยย.</span></div>
+    <div class="bd" style="grid-area:4/2/7/3"><span class="ja">校舎</span><span class="th">อาคาร</span></div>
+    <div class="nv" style="grid-area:5/1/6/2"><span class="ja">トイレ</span><span class="th">ห้องน้ำ</span></div>
+    <div class="sm" style="grid-area:6/1/7/2"><span class="ja">喫煙所</span><span class="th">จุดสูบบุหรี่</span></div>
+    <div class="pk" style="grid-area:4/5/5/7"><span class="ja">ピンクテント</span><span class="th">เต็นท์ชมพู</span></div>
+    <div class="pk" style="grid-area:4/7/5/9"><span class="ja">ピンクテント</span><span class="th">เต็นท์ชมพู</span></div>
+    <div class="nv" style="grid-area:4/9/5/11"><span class="ja">マネジメントテント</span><span class="th">เต็นท์ผู้บริหาร</span></div>
+    <div class="bl" style="grid-area:4/11/5/12"><span class="ja">ブルーテント</span><span class="th">เต็นท์ฟ้า</span></div>
+    <div class="bl" style="grid-area:4/12/5/14"><span class="ja">ブルーテント</span><span class="th">เต็นท์ฟ้า</span></div>
+    <div class="gr" style="grid-area:5/5/8/14"><span class="ja">グラウンド</span><span class="th">สนาม</span></div>
+    <div style="grid-area:8/6/9/8"><span class="ja">本部テント</span><span class="th">เต็นท์กองอำนวยการ</span></div>
+    <div style="grid-area:8/8/9/10"><span class="ja">実行委員テント</span><span class="th">เต็นท์คณะกรรมการ</span></div>
+    <div style="grid-area:8/12/9/14"><span class="ja">フットサルコート</span><span class="th">สนามฟุตซอล</span></div>
+    <div class="ct" style="grid-area:7/1/9/5"><span class="ja">屋根付きコート（バレーボール）</span><span class="th">โดม (วอลเลย์บอล)</span></div>
+    <div class="y" style="grid-area:10/6/11/14"><span class="ja">マネジメント用駐車場（16台）</span><span class="th">ที่จอดรถผู้บริหาร (16 คัน)</span></div>
+    <div class="nv" style="grid-area:11/1/13/2"><span class="ja">トイレ</span><span class="th">ห้องน้ำ</span></div>
+    <div class="bd" style="grid-area:10/2/13/6"><span class="ja">食堂</span><span class="th">โรงอาหาร</span></div>
+    <div class="bd" style="grid-area:11/6/12/14"><span class="ja">校舎</span><span class="th">อาคาร</span></div>
+    <div class="bd" style="grid-area:12/6/13/9"><span class="ja">テーブル席</span><span class="th">โต๊ะนั่ง</span></div>
+    <div class="yy" style="grid-area:12/9/13/14"><span class="ja">駐車場</span><span class="th">ที่จอดรถ</span><b><span class="ja">喫煙所</span><span class="th">จุดสูบบุหรี่</span></b></div>
+   </div>
+  </div>
+  <div class="maplegend">
+   <span style="--c:var(--pink)"><span class="ja">ピンクチーム</span><span class="th">ทีมชมพู</span></span>
+   <span style="--c:var(--blue)"><span class="ja">ブルーチーム</span><span class="th">ทีมฟ้า</span></span>
+   <span style="--c:var(--navy)"><span class="ja">マネジメント・トイレ</span><span class="th">ผู้บริหาร・ห้องน้ำ</span></span>
+   <span style="--c:var(--yel)"><span class="ja">駐車場</span><span class="th">ที่จอดรถ</span></span>
+  </div>
+ </div></div>
+</section>
+</main>
+<footer class="foot"><span class="ja">スポーツデー 2026・12月12日（土）・シーマハーポー学校</span><span class="th">Sports Day 2026・เสาร์ที่ 12 ธ.ค.・โรงเรียนศรีมหาโพธิ</span></footer>
+
+<script>
+{
+const S=[
+ ['7:00','集合・入場行進の準備','รวมตัว・เตรียมขบวนพาเหรด','am'],
+ ['7:20','入場行進','เดินขบวนพาเหรดเข้าสนาม','am'],
+ ['7:45','開会式（Goto社長あいさつ）','พิธีเปิด (กล่าวโดยประธาน Goto)','am'],
+ ['7:55','全員でエアロビクス','เต้นแอโรบิกพร้อมกันทุกคน','am'],
+ ['8:10','各チームの応援席へ移動','ย้ายไปที่นั่งกองเชียร์ของแต่ละทีม','am'],
+ ['8:30','応援合戦・パフォーマンス','ประชันกองเชียร์・การแสดง','am'],
+ ['8:50','バレーボール 女子決勝','วอลเลย์บอลหญิง รอบชิงชนะเลิศ','am'],
+ ['9:25','バレーボール 男子決勝','วอลเลย์บอลชาย รอบชิงชนะเลิศ','am'],
+ ['10:10','レクリエーション競技 ①','กีฬาสันทนาการ ①','am','rec','袋跳びリレー／腰振りゴルフ／フラフープくぐり','วิ่งกระสอบผลัด / ส่ายสะโพกตีกอล์ฟ / ลอดห่วงฮูลาฮูป'],
+ ['11:15','9脚レース・パイプはさみリレー','วิ่ง 9 ขา・วิ่งผลัดหนีบท่อ','am'],
+ ['11:45','昼休み（13:30まで）','พักกลางวัน (ถึง 13:30)','pm','lunch'],
+ ['13:30','レクリエーション競技 ②','กีฬาสันทนาการ ②','pm','rec','着替えリレー／粉送りリレー／ボール運びリレー','วิ่งผลัดเปลี่ยนเสื้อ / ส่งแป้งผลัด / วิ่งผลัดลำเลียงลูกบอล'],
+ ['14:15','チェアボール 男女混合決勝','แชร์บอล ทีมผสมชาย-หญิง รอบชิงชนะเลิศ','pm'],
+ ['14:45','サッカー 男子決勝','ฟุตบอลชาย รอบชิงชนะเลิศ','pm'],
+ ['15:40','表彰式','พิธีมอบรางวัล','pm'],
+ ['15:55','閉会式（Chaiwat GMあいさつ）','พิธีปิด (กล่าวโดย GM Chaiwat)','pm','','16:00 終了','16:00 จบงาน']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const min=t=>{const[h,m]=t.split(':');return h*60+ +m};
+const row=(x,i)=>`<li id="s${i}" class="${x[4]||''}" data-now="NOW"><span class="time">${x[0]}</span><div><div class="t"><span class="ja">${esc(x[1])}</span><span class="th">${esc(x[2])}</span>${x[4]==='rec'?'<span class="tag"><span class="ja">日本人も参加</span><span class="th">ชาวญี่ปุ่นร่วมด้วย</span></span>':''}</div>${x[5]?`<div class="s"><span class="ja">${esc(x[5])}</span><span class="th">${esc(x[6])}</span></div>`:''}</div></li>`;
+document.getElementById('am').innerHTML=S.map((x,i)=>x[3]==='am'?row(x,i):'').join('');
+document.getElementById('pm').innerHTML=S.map((x,i)=>x[3]==='pm'?row(x,i):'').join('');
+
+/* schedule filter */
+const chips=document.querySelectorAll('#chips button');
+function filt(f){chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ document.getElementById('g-am').hidden=f==='pm';document.getElementById('g-pm').hidden=f==='am';
+ S.forEach((x,i)=>{document.getElementById('s'+i).hidden=f==='rec'&&x[4]!=='rec'})}
+chips.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.f)));
+
+/* views */
+const VIEWS=['home','schedule','food','teams','rules','map'];
+const tabs=document.querySelectorAll('.tabs a');
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
+ VIEWS.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+ tabs.forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* language */
+const btns=document.querySelectorAll('.lang button');
+function setLang(l){document.documentElement.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.querySelectorAll('.sched li').forEach(li=>li.dataset.now=l==='th'?'ตอนนี้':'いま');try{localStorage.setItem('sd-lang',l)}catch(e){}tick()}
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+/* live now/next, Bangkok time */
+const live=document.getElementById('live');
+function bkk(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return p}
+function tick(){
+ const th=document.documentElement.lang==='th',p=bkk(),day=`${p.year}-${p.month}-${p.day}`,now=+p.hour*60+ +p.minute;
+ const T=(j,t)=>th?t:j;
+ document.querySelectorAll('.sched li').forEach(li=>li.classList.remove('now','done'));
+ if(day<'2026-12-12'){
+  const ms=Date.UTC(2026,11,12,0,0)-Date.now(),h=Math.max(0,Math.floor(ms/36e5)),m=Math.max(0,Math.floor(ms%36e5/6e4));
+  live.innerHTML=`<span class="dot"></span><span>${T('集合 7:00 まで あと','เหลือเวลาอีก')}</span><strong class="time">${h}${T('時間','ชม.')} ${m}${T('分','นาที')}</strong><span>${T('','ก่อนรวมตัว 7:00 น.')}</span>`;return}
+ if(day>'2026-12-12'||now>=960){live.innerHTML=`<strong>${T('ご参加ありがとうございました！','ขอบคุณทุกคนที่ร่วมงาน!')}</strong>`;S.forEach((x,i)=>document.getElementById('s'+i).classList.add('done'));return}
+ let cur=-1;S.forEach((x,i)=>{if(min(x[0])<=now)cur=i});
+ S.forEach((x,i)=>{if(i<cur)document.getElementById('s'+i).classList.add('done')});
+ const nx=S[cur+1];
+ if(cur<0){live.innerHTML=`<span class="dot"></span><span>${T('まもなく','เร็ว ๆ นี้')}</span><strong class="time">7:00</strong><span>${esc(T(S[0][1],S[0][2]))}</span>`;return}
+ document.getElementById('s'+cur).classList.add('now');
+ live.innerHTML=`<span class="dot"></span><span>${T('いま','ตอนนี้')}</span><strong>${esc(T(S[cur][1],S[cur][2]))}</strong>${nx?`<span>· ${T('次','ถัดไป')} <b class="time">${nx[0]}</b> ${esc(T(nx[1],nx[2]))}</span>`:''}<a href="#schedule" style="margin-left:auto;color:var(--pink)">${T('スケジュール →','ดูกำหนดการ →')}</a>`;
+}
+let saved='ja';try{saved=localStorage.getItem('sd-lang')||'ja'}catch(e){}
+route();setLang(saved==='th'?'th':'ja');
+const timer=setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
