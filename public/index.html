@@ -337,13 +337,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
  <div class="vh"><div class="wrap"><svg><use href="#i-map"/></svg><div><h2><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></h2><p><span class="ja">シーマハーポー学校 案内図</span><span class="th">แผนผังโรงเรียนศรีมหาโพธิ</span></p></div></div></div>
  <div class="vb"><div class="wrap">
   <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=13.9513126,101.5109897" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span class="ja">Google マップで開く</span><span class="th">เปิดใน Google Maps</span></a>
-  <button type="button" class="mapimg" id="mapopen" aria-label="Zoom map"><img src="schoolmap-ja.svg?v=d9680195" class="smap" alt="シーマハーポー学校 案内図" width="1336" height="1070"><span class="zb"><span class="ja">タップで拡大</span><span class="th">แตะเพื่อขยาย</span></span></button>
+  <button type="button" class="mapimg" id="mapopen" aria-label="Zoom map"><img src="schoolmap-ja.svg?v=f5eaa633" class="smap" alt="シーマハーポー学校 案内図" width="1336" height="1070"><span class="zb"><span class="ja">タップで拡大</span><span class="th">แตะเพื่อขยาย</span></span></button>
  </div></div>
 </section>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Map">
  <div class="bar"><span><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></span><span><button type="button" id="zout" aria-label="Zoom out">−</button> <button type="button" id="zin" aria-label="Zoom in">+</button> <button type="button" id="zclose"><span class="ja">閉じる</span><span class="th">ปิด</span></button></span></div>
 <button type="button" class="zfab" id="zfab" aria-label="Close"><span class="ja">✕ 閉じる</span><span class="th">✕ ปิด</span></button>
- <div class="pane" id="zpane"><img src="schoolmap-ja.svg?v=d9680195" class="smap" alt="" width="1336" height="1070"></div>
+ <div class="pane" id="zpane"><img src="schoolmap-ja.svg?v=f5eaa633" class="smap" alt="" width="1336" height="1070"></div>
 </div>
 </main>
 <footer class="foot"><span class="ja">スポーツデー 2026・12月12日（土）・シーマハーポー学校</span><span class="th">Sports Day 2026・เสาร์ที่ 12 ธ.ค.・โรงเรียนศรีมหาโพธิ</span></footer>
@@ -401,7 +401,7 @@ addEventListener('hashchange',route);
 
 /* language */
 const btns=document.querySelectorAll('.lang button');
-function setLang(l){document.documentElement.lang=l;document.querySelectorAll('img.smap').forEach(im=>im.src='schoolmap-'+l+'.svg?v=d9680195');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.querySelectorAll('.sched li').forEach(li=>li.dataset.now=l==='th'?'ตอนนี้':'いま');try{localStorage.setItem('sd-lang',l)}catch(e){}tick()}
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('img.smap').forEach(im=>im.src='schoolmap-'+l+'.svg?v=f5eaa633');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.querySelectorAll('.sched li').forEach(li=>li.dataset.now=l==='th'?'ตอนนี้':'いま');try{localStorage.setItem('sd-lang',l)}catch(e){}tick()}
 btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
 /* live now/next, Bangkok time */
