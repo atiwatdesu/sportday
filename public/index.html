@@ -396,7 +396,7 @@ const tabs=document.querySelectorAll('.tabs a');
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
  VIEWS.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
  tabs.forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- window.scrollTo(0,0);anim(v)}
+ window.scrollTo(0,0);anim(v);if(v==='schedule')setTimeout(()=>{const n=document.querySelector('.sched li.now');if(n)n.scrollIntoView({block:'center',behavior:'smooth'})},450)}
 addEventListener('hashchange',route);
 
 /* language */
