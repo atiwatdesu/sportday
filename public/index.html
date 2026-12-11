@@ -305,6 +305,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 .zoom .bar button{font:inherit;font-weight:700;min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;padding:0 14px}
 .zoom .pane{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
 .zoom .pane img{display:block;width:var(--zw,200%);max-width:none;height:auto}
+.zfab{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));translate:-50% 0;z-index:2;font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 26px;border:0;border-radius:99px;background:#fff;color:#14275a;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
+.zoom{position:fixed}.zoom .pane{cursor:zoom-out}
 .foot{padding:24px 16px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
 </style>
 <section class="view" id="v-map" style="--vc:var(--c-map)">
@@ -316,6 +318,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 </section>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Map">
  <div class="bar"><span><span class="ja">会場マップ</span><span class="th">แผนผังงาน</span></span><span><button type="button" id="zout" aria-label="Zoom out">−</button> <button type="button" id="zin" aria-label="Zoom in">+</button> <button type="button" id="zclose"><span class="ja">閉じる</span><span class="th">ปิด</span></button></span></div>
+<button type="button" class="zfab" id="zfab" aria-label="Close"><span class="ja">✕ 閉じる</span><span class="th">✕ ปิด</span></button>
  <div class="pane" id="zpane"><img src="schoolmap-ja.svg?v=d9680195" class="smap" alt="" width="1336" height="1070"></div>
 </div>
 </main>
@@ -398,6 +401,12 @@ const zm=document.getElementById('zoom'),zp=document.getElementById('zpane');let
 const setZ=v=>{zw=Math.min(400,Math.max(100,v));zp.style.setProperty('--zw',zw+'%')};
 document.getElementById('mapopen').addEventListener('click',()=>{zm.classList.add('on');setZ(200);requestAnimationFrame(()=>{zp.scrollLeft=(zp.scrollWidth-zp.clientWidth)/2;zp.scrollTop=0});document.getElementById('zclose').focus()});
 document.getElementById('zclose').addEventListener('click',()=>zm.classList.remove('on'));
+document.getElementById('zfab').addEventListener('click',()=>zm.classList.remove('on'));
+{let sx=0,sy=0,st=0,moved=false;
+ zp.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st=Date.now();moved=false});
+ zp.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)moved=true});
+ zp.addEventListener('scroll',()=>{moved=true},{passive:true});
+ zp.addEventListener('click',e=>{if(!moved&&Date.now()-st<400)zm.classList.remove('on')});}
 document.getElementById('zin').addEventListener('click',()=>setZ(zw+50));
 document.getElementById('zout').addEventListener('click',()=>setZ(zw-50));
 addEventListener('keydown',e=>{if(e.key==='Escape')zm.classList.remove('on')});
