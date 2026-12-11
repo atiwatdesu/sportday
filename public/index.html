@@ -18,6 +18,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Noto Sans JP","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 html[lang=ja] .th,html[lang=th] .ja{display:none!important}
+html[lang=ja] body{word-break:auto-phrase}.nw{white-space:nowrap}
 html[lang=th] body{font-family:"Noto Sans Thai","Noto Sans JP",system-ui,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
 .time{font-variant-numeric:tabular-nums;white-space:nowrap}.scroll{overflow-x:auto}
@@ -189,7 +190,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 .sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sched li{display:grid;grid-template-columns:4.4em 1fr;gap:14px;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;position:relative;background:var(--bg)}
 .sched .time{font-size:20px;font-weight:900;text-align:right;line-height:1.35}
-.sched .t{font-weight:700;font-size:17px;line-height:1.4;padding-right:3.5em}
+.sched .t{font-weight:700;font-size:17px;line-height:1.4}.sched li.now .t{padding-right:3.5em}
 .sched .s{font-size:14px;color:var(--mut);margin-top:2px}
 .sched .time small{display:block;font-size:12px;font-weight:700;color:var(--mut)}
 .sched .r{font-size:13px;color:var(--mut);margin-top:4px}
@@ -364,6 +365,9 @@ function anim(v){const root=document.getElementById('v-'+v);if(!root)return;
  const els=root.querySelectorAll('.tile,.fact,.chips button,.sched li,.meal,.team,.rules li,.sign,.gmap,.mapimg');
  let k=0;els.forEach(e=>{e.classList.remove('ani');if(e.hidden)return;e.style.setProperty('--i',Math.min(k++,14))});
  void root.offsetWidth;els.forEach(e=>e.classList.add('ani'))}
+function keepKana(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.ja')&&!n.parentElement.closest('.nw,script,style')&&/[ァ-ヺー]{2,}/.test(n.nodeValue)?1:2});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ list.forEach(n=>{const f=document.createDocumentFragment();let last=0;const t=n.nodeValue;t.replace(/[ァ-ヺー]{2,}/g,(m,i)=>{f.append(t.slice(last,i));const sp=document.createElement('span');sp.className='nw';sp.textContent=m;f.append(sp);last=i+m.length});f.append(t.slice(last));n.replaceWith(f)})}
 const VIEWS=['home','schedule','food','teams','rules','map'];
 const tabs=document.querySelectorAll('.tabs a');
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
@@ -412,7 +416,7 @@ document.getElementById('zout').addEventListener('click',()=>setZ(zw-50));
 addEventListener('keydown',e=>{if(e.key==='Escape')zm.classList.remove('on')});
 addEventListener('hashchange',()=>zm.classList.remove('on'));
 let saved='ja';try{saved=localStorage.getItem('sd-lang')||'ja'}catch(e){}
-route();setLang(saved==='th'?'th':'ja');
+keepKana(document.body);route();setLang(saved==='th'?'th':'ja');
 const timer=setInterval(tick,30000);
 }
 </script>
