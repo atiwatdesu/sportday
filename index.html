@@ -15,7 +15,7 @@
    LAYOUT: compact header, tab bar (top on desktop, bottom on phones), one category per view */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1430);--ink:light-dark(#14275a,#e8edff);--mut:light-dark(#4a5a85,#a9b4d8);--line:light-dark(#d5dcef,#24315c);--soft:light-dark(#f2f5fc,#121e44);--pink:#e5197d;--blue:#1683d8;--navy:#14275a;--yel:#ffd84a;--yelbg:light-dark(#fff1a8,#3a3310);--c-sch:#14275a;--c-food:#f07a12;--c-team:#e5197d;--c-rule:#14935e;--c-map:#1683d8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Noto Sans JP","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 html[lang=ja] .th,html[lang=th] .ja{display:none!important}
 html[lang=th] body{font-family:"Noto Sans Thai","Noto Sans JP",system-ui,sans-serif}
